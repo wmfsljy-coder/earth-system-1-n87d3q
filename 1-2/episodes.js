@@ -465,7 +465,7 @@ function poly(ctx, pts, cx, cy, fill, stroke) {
       return m;
     }
     /* 블록 모형: 해령이 앞뒤(y)로 뻗고, 좌우(x)로 해양 지각이 벌어진다. 윗면 = 해저 줄무늬, 앞면 = 해양 지각 단면 */
-    var I = K.iso({ ox: 196, oy: 168, s: 0.6, L: 380, D: 170 }), BL = I.L, BD = I.D, RX0 = 190, SL = 118, CB = 34;
+    var I = K.iso({ ox: 196, oy: 168, s: 0.6, L: 380, D: 170, cv: canvas }), BL = I.L, BD = I.D, RX0 = 190, SL = 118, CB = 34;
     function zSea(u) { return 62 + 24 * Math.exp(-Math.pow((u - RX0) / 44, 2)) - 4 * Math.exp(-Math.pow((u - RX0) / 6, 2)); }
     function draw() {
       ctx.clearRect(0, 0, W, H);
@@ -617,7 +617,7 @@ function poly(ctx, pts, cx, cy, fill, stroke) {
     function kind(a) { return a <= 75 ? "수렴형" : (a >= 105 ? "발산형" : "보존형"); }
     /* ── 아이소메트릭 블록 모형: x = 판 A(왼쪽 뒤) → 판 B(오른쪽 앞), 경계는 x = M 을 따라 y 방향으로 놓인다.
           앞면(y = D)이 경계에 수직인 단면이다. z 는 그림 단위(두께·높이는 과장). ── */
-    var I = K.iso({ ox: 352, oy: 206, s: 0.74, L: 640, D: 250 });
+    var I = K.iso({ ox: 352, get oy() { return 206 - (canvas._isoView === "top" ? 40 : 0); }, s: 0.74, L: 640, D: 250, cv: canvas });
     var BL = I.L, BD = I.D, M = BL / 2, SEA = 176;
     function gs(x, c, w) { var a = (x - c) / w; return Math.exp(-a * a); }
     function zt(u) { var d = u - M; return 115 - 0.55 * d - 0.0012 * d * d; }          /* 섭입하는 판의 윗면 */
@@ -982,7 +982,7 @@ function poly(ctx, pts, cx, cy, fill, stroke) {
     }
 
     /* 블록 모형: 태평양 바닥을 잘라 낸 블록. 북쪽 = 왼쪽 위(−x), 서쪽 = 오른쪽 위(−y). 하와이(열점)는 앞쪽 오른편 */
-    var I = K.iso({ ox: 300, oy: 162, s: 0.6, L: 420, D: 330 }), BL = I.L, BD = I.D, XH = 380, YH = 292, SKM = 0.064, SL = 112;
+    var I = K.iso({ ox: 300, oy: 162, s: 0.6, L: 420, D: 330, cv: canvas }), BL = I.L, BD = I.D, XH = 380, YH = 292, SKM = 0.064, SL = 112;
     function kmA(d, a) { return [d * Math.sin(a * D2R), d * Math.cos(a * D2R)]; }           /* 거리·방위각 → 동(E)·북(N) km */
     function obsKm(d) { if (d <= 3500) return kmA(d, AZH); var b = kmA(3500, AZH), w = kmA(d - 3500, AZE); return [b[0] + w[0], b[1] + w[1]]; }
     function modKm(age, rate, dr) { var km = rate * 10; if (age <= BEND) return kmA(km * age, AZH); var b = kmA(km * BEND, AZH), w = kmA(km * (age - BEND), dr); return [b[0] + w[0], b[1] + w[1]]; }
@@ -997,7 +997,7 @@ function poly(ctx, pts, cx, cy, fill, stroke) {
     function draw() {
       ctx.clearRect(0, 0, W, H);
       var LW = 600, i;
-      var img = cache("g", function (c) {
+      var img = cache("g" + (canvas._isoView || "") + (canvas._isoReal ? "R" : ""), function (c) {
         var keep = ctx; ctx = c;
         K.studio(ctx, 0, 0, LW, H, { x: I.P(BL, BD, 0).x - 150, y: I.P(BL, BD, 0).y - 20, rx: 330, ry: 50 });
         ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, LW, H, 14); ctx.clip();
@@ -1057,9 +1057,13 @@ function poly(ctx, pts, cx, cy, fill, stroke) {
       var hp = I.P(XH, YH, zOf(XH, YH)); K.glow(ctx, hp.x, hp.y - 2, 4 + Math.sin(T * 3), "rgba(255,150,60,.95)", 3.4);
       ctx.restore();
       var box = [0, LW];
+      /* 단면(옆에서) 보기: 해산열이 앞뒤로 겹쳐 보이므로 나이 이름표를 왼쪽 위에 줄지어 세운다 */
+      var sideRow = null;
+      if (I.viewName === "side") { var sxs = OBS.map(function (q) { var w = wpos(obsKm(q[1])); return I.P(w[0], w[1], SL + 1).x; }); sideRow = sxs.map(function (x) { return sxs.filter(function (v) { return v > x; }).length; }); }
       for (i = 1; i <= 24; i++) { var op = wpt(obsKm(i * 250)); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.arc(op.x, op.y, 2.6, 0, 6.2832); ctx.fill(); }
       OBS.forEach(function (q, k) {
         var p = wpos(obsKm(q[1])), dx = [44, -44, 50][k], dy = [10, -10, -16][k];
+        if (sideRow) { var sa = I.P(p[0], p[1], SL + 1); dx = 254 - sa.x; dy = 100 + sideRow[k] * 26 - sa.y; }
         var pp = wpt(obsKm(q[1])); ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(pp.x, pp.y, 7, 0, 6.2832); ctx.fill(); ctx.strokeStyle = "#12203a"; ctx.lineWidth = 2; ctx.stroke();
         I.label(ctx, p[0], p[1], SL + 1, q[0] + "백만 년 · " + num(q[1]) + " km", dx, dy, "#f4f0e6", box);
       });

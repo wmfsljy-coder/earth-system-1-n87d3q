@@ -707,7 +707,7 @@ function pin(ctx, p, s, dx, dy, col, box) {
     var mv = null, RB = K.rng(12), SPECK = [];
     for (var sq = 0; sq < 16; sq++) SPECK.push([RB(), RB()]);
     /* 블록 모형: x 왼쪽 위(해안·화산) → 오른쪽 아래(먼바다), 앞면 = 바다 단면(물속 철 이온, 바닥의 호상철광층) */
-    var I = K.iso({ ox: 330, oy: 184, s: 0.54, L: 380, D: 150 }), BL = I.L, BD = I.D;
+    var I = K.iso({ ox: 330, get oy() { return 184 - (canvas._isoView === "top" ? 18 : 0); }, s: 0.54, L: 380, D: 150, cv: canvas }), BL = I.L, BD = I.D;
     var SL = 104, BASE = 14, TOPB = 14 + 8 * 4.2, XS = 46;
     function bed(u) { return u < XS ? 116 + 6 * Math.sin(u / 9) : (u < 150 ? lerp(SL - 8, TOPB, clamp((u - XS - 20) / 84, 0, 1)) : TOPB); }
     var STROM = [[78, 30], [96, 70], [70, 110], [116, 40], [104, 128], [130, 92]];
@@ -716,7 +716,7 @@ function pin(ctx, p, s, dx, dy, col, box) {
       var atmEnd = atmAt(net, tS, NT), ironEnd = ironAt(net, NT), aMax = Math.max(120, atmEnd);
       var nb = Math.round((FE - ironEnd) / FE * 8), TH = 330, LW = 600;
       ctx.clearRect(0, 0, W, H);
-      var img = cache(P + "/" + V, function (c) {
+      var img = cache(P + "/" + V + "|" + (canvas._isoView || "") + (canvas._isoReal ? "R" : ""), function (c) {
         var keep = ctx; ctx = c;
         K.studio(ctx, 0, 0, LW, TH, { x: I.P(BL, BD, 0).x - 120, y: I.P(BL, BD, 0).y - 10, rx: 300, ry: 46 });
         ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, LW, TH, 14); ctx.clip();
@@ -999,13 +999,13 @@ function pin(ctx, p, s, dx, dy, col, box) {
       K.planet(ctx, x - s, y + s * .6, s, "#d8c8ff", "#4b3a8a"); K.planet(ctx, x + s, y + s * .6, s, "#d8c8ff", "#4b3a8a"); K.planet(ctx, x, y - s * .7, s, "#d8c8ff", "#4b3a8a");
     }
     /* 블록 모형: 왼쪽 위 = 육지, 오른쪽 아래 = 바다. 위에 떠 있는 보라색 판 = 오존층(두께 = 오존의 양) */
-    var I = K.iso({ ox: 268, oy: 262, s: 0.58, L: 360, D: 180 }), BL = I.L, BD = I.D, XC = 170, GZ = 64, SZ = 58, OZ = 214;
+    var I = K.iso({ ox: 268, get oy() { return 262 - (canvas._isoView === "top" ? 21 : 0); }, s: 0.58, L: 360, D: 180, cv: canvas }), BL = I.L, BD = I.D, XC = 170, GZ = 64, SZ = 58, OZ = 214;
     function gz(u) { return u < XC ? GZ + 6 * Math.sin(u / 23) : 14; }
     function paint() {
       var o = ozone(pct), tr = o.tr, tt = mv ? mv.t : 0, LW = 556, i;
       var th = clamp(o.rel / 100 * 36, 1.5, 46), green = tr < 0.01;
       ctx.clearRect(0, 0, W, H);
-      var img = cache(pct, function (c) {
+      var img = cache(pct + "|" + (canvas._isoView || "") + (canvas._isoReal ? "R" : ""), function (c) {
         var keep = ctx; ctx = c;
         K.studio(ctx, 0, 0, LW, H, { x: I.P(BL, BD, 0).x - 120, y: I.P(BL, BD, 0).y - 16, rx: 280, ry: 44 });
         ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, LW, H, 14); ctx.clip();
@@ -1172,7 +1172,7 @@ function pin(ctx, p, s, dx, dy, col, box) {
     for (var dq = 0; dq < 40; dq++) DROPS.push([RW0(), RW0()]);
 
     /* 블록 모형: 왼쪽 위 = 산과 빙하가 있는 육지, 오른쪽 아래 = 바다. 앞면 = 땅속(지하수)과 바닷물 단면 */
-    var I = K.iso({ ox: 262, oy: 246, s: 0.6, L: 460, D: 190 }), BL = I.L, BD = I.D, XC = 236, SL = 56;
+    var I = K.iso({ ox: 262, get oy() { return 246 - (canvas._isoView === "top" ? 27 : 0); }, s: 0.6, L: 460, D: 190, cv: canvas }), BL = I.L, BD = I.D, XC = 236, SL = 56;
     function zOf(x, y) {
       var m = 150 * Math.exp(-(Math.pow(x - 80, 2) / (2 * 62 * 62) + Math.pow(y - 92, 2) / (2 * 70 * 70)));
       var land = 46 + m + 6 * Math.sin(x / 17) * Math.cos(y / 23);
@@ -1183,7 +1183,7 @@ function pin(ctx, p, s, dx, dy, col, box) {
       var w = water(T), sc = w.sc, ice = w.ice, tt = mv ? mv.t : 0, snow = T < 0, LW = 640, i, k;
       var snowline = 210 - ice * 175, seaIce = clamp((ice - .55) / .45, 0, 1);
       ctx.clearRect(0, 0, W, H);
-      var img = cache(T, function (c) {
+      var img = cache(T + "|" + (canvas._isoView || "") + (canvas._isoReal ? "R" : ""), function (c) {
         var keep = ctx; ctx = c;
         K.studio(ctx, 0, 0, LW, H, { x: I.P(BL, BD, 0).x - 150, y: I.P(BL, BD, 0).y - 16, rx: 330, ry: 48 });
         ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, LW, H, 14); ctx.clip();
