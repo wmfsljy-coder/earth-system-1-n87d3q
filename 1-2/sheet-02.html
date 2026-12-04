@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 판의 경계와 이동의 원동력 (지구시스템과학1 Ⅰ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구시스템과학 · Ⅰ-2 판 구조 운동과 지구 내부 구조 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 판의 경계와 이동의 원동력</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 판의 경계</h2>
+  <ul>
+    <li>지각 + 상부 맨틀의 위쪽 = 단단한 <b class="blank" data-n="1">판</b>(암석권, 약 100 km) · 그 아래 대부분 고체이지만 천천히 흐를 수 있는 <b class="blank" data-n="2">연약권</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:18%">경계</th><th>상대 운동</th><th>지형 · 지각</th><th style="width:30%">예</th></tr>
+    <tr><td><b class="blank" data-n="3">발산형</b></td><td>멀어진다</td><td>해령·열곡대 · 새 지각 생성</td><td>대서양 중앙 해령, 동아프리카 열곡대</td></tr>
+    <tr><td><b class="blank" data-n="4">수렴형</b></td><td>다가선다</td><td>해구·습곡 산맥 · 지각 소멸</td><td>일본 해구, 히말라야산맥</td></tr>
+    <tr><td><b class="blank" data-n="5">보존형</b></td><td>스쳐 지나간다</td><td>변환 단층 · 생성도 소멸도 없음</td><td>산안드레아스 단층</td></tr>
+  </table>
+  <h2>② 판을 움직이는 힘</h2>
+  <ul>
+    <li>맨틀 대류(홈스) + 해령에서 판을 밀어내는 <b class="blank" data-n="6">해령 밀기</b> + 차갑고 무거운 판이 가라앉으며 끄는 <b class="blank" data-n="7">판 끌기</b></li>
+    <li>유라시아판 2 cm/년 이하, 태평양판 9 cm/년 이상 → 가장자리에 <b class="blank" data-n="8">섭입대</b>가 많은 판일수록 빠르다 (판 끌기가 가장 큰 힘)</li>
+  </ul>
+  <h2>③ 플룸과 열점</h2>
+  <ul>
+    <li>거의 제자리에 있는 마그마 공급처 <b class="blank" data-n="9">열점</b> · 맨틀 깊은 곳(맨틀과 핵의 경계 부근)에서 기둥처럼 솟는 흐름 <b class="blank" data-n="10">플룸</b></li>
+    <li>하와이-엠퍼러 해산열: 3,500 km ÷ 4,700만 년 ≈ 7.5 cm/년 · 약 4,700만 년 전 태평양판의 이동 <b class="blank" data-n="11">방향</b>이 북북서 → 서북서로 바뀌었다.</li>
+    <li>판 구조 운동 = <b class="blank" data-n="12">맨틀 상부</b>의 운동(판 경계 화산) / 플룸 구조 운동 = 하와이·옐로스톤처럼 판 한가운데 화산</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 지각이 생기지도 사라지지도 않는 경계와 그곳의 지형은? &nbsp;㉠ 발산형 — 해령 &nbsp;㉡ 수렴형 — 해구 &nbsp;㉢ 보존형 — 변환 단층 <span class="ans">→ ㉢</span></p>
+    <p>2. 열점에서 1,500 km 떨어진 화산섬의 나이가 2,000만 년이다. 판의 속도는? &nbsp;㉠ 0.75 cm/년 &nbsp;㉡ 7.5 cm/년 &nbsp;㉢ 75 cm/년 <span class="ans">→ ㉡</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>하와이 화산이 판 한가운데에 줄지어 있는 까닭을 '열점'과 '판의 이동'이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「굽은 화산 열」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

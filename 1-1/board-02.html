@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 산소의 순환과 대산소화 사건 (지구시스템과학1 Ⅰ-1 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  @keyframes bIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .current .art .rk { animation: bIn 1.1s ease both; }
+  .clues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .clues .card { padding: 22px 24px; }
+  .clues .card b.k { display: block; font-size: 24px; color: var(--blue); margin-bottom: 6px; }
+  .clues .card p { font-size: 26px; line-height: 1.45; margin: 0; }
+  .chain6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 22px; margin-top: 10px; }
+  .chain6 .st { position: relative; background: #fff; border-radius: 20px; padding: 18px 22px 18px 22px; border-left: 12px solid var(--line); min-height: 200px; }
+  .chain6 .st i { font-style: normal; font-size: 22px; font-weight: 900; color: var(--mute); display: block; margin-bottom: 4px; }
+  .chain6 .st h3 { font-size: 30px; margin: 0 0 6px; }
+  .chain6 .st p { font-size: 24px; line-height: 1.45; color: var(--mute); margin: 0; }
+  .chain6 .bio { border-left-color: #2f9e44; } .chain6 .hyd { border-left-color: #1c7ed6; } .chain6 .geo { border-left-color: #8d6e63; } .chain6 .atm { border-left-color: #74c0fc; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="붉은 층과 어두운 층이 번갈아 쌓인 호상철광층 바위 단면">
+      <defs>
+        <linearGradient id="c2-top" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8d6e63"/><stop offset="1" stop-color="#5d4037"/></linearGradient>
+        <linearGradient id="c2-side" x1="0" x2="1"><stop offset="0" stop-color="#3e2723"/><stop offset="1" stop-color="#22140f"/></linearGradient>
+      </defs>
+      <g class="rk">
+        <path d="M520 130 L1000 130 L1100 70 L620 70 Z" fill="url(#c2-top)"/>
+        <g id="c2-bands"></g>
+        <path d="M1000 130 L1100 70 L1100 400 L1000 460 Z" fill="url(#c2-side)"/>
+      </g>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 줄무늬 두께는 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학1 · Ⅰ-1 지구의 탄생과 진화 · 02</p>
+    <h1>산소의 순환과 대산소화 사건</h1>
+    <p class="sub" data-step="1">25억 년 된 붉은 줄무늬는 무엇을 기록했을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 바위의 붉은 줄무늬 한 덩이에서 출발해, 생물이 만든 산소가 바다·땅·하늘을 차례로 바꾼 과정을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">줄무늬가 무엇의 기록인지는 수업 끝에 다시 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="25억 년 된 줄무늬" data-part="도입">
+  <p class="kicker">도입 · 지구 반대편 철광산들의 공통점</p>
+  <h2>세계의 철광석은 왜 25억 년 전에 몰려 있을까</h2>
+  <div class="clues">
+    <div class="card"><b class="k">단서 ①</b><p>인류가 쓰는 철광석 대부분이 붉은 줄무늬 바위, <b>호상철광층</b>에서 나온다</p></div>
+    <div class="card"><b class="k">단서 ②</b><p>이 지층들은 대부분 <b>약 25억 년 전 전후</b>에 몰려 있고, 그 뒤로는 거의 없다</p></div>
+    <div class="card"><b class="k">단서 ③</b><p>철이 붉은 산화철로 가라앉으려면 <b>산소</b>가 있어야 한다</p></div>
+  </div>
+  <div class="card yel mt" data-step="1">
+    <p class="q" style="margin-bottom:8px !important">호상철광층이 약 25억 년 전에 몰려 있는 까닭은?</p>
+    <p style="margin:0">㉠ 철을 실은 운석이 집중적으로 떨어졌다 &nbsp; ㉡ 바다에 산소가 퍼져 녹아 있던 철이 한꺼번에 가라앉았다 &nbsp; ㉢ 화산 활동이 가장 활발해 철이 많이 뿜어져 나왔다</p>
+  </div>
+  <aside class="script">
+    <p>오스트레일리아 하머슬리, 남아프리카 트란스발, 브라질 카라자스. 지구 반대편 철광산들의 바위가 모두 붉은 층과 규질 층이 번갈아 쌓인 줄무늬 바위입니다.</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다. "철은 46억 년 내내 있었는데 왜 하필 그때?"라고 되묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>남세균</b><span>광합성으로 산소를 처음 대량으로 만든 생물</span></div>
+    <div class="card"><b>호상철광층</b><span>붉은 산화철 층과 규질 층이 번갈아 쌓인 줄무늬 지층</span></div>
+    <div class="card"><b>대산소화 사건</b><span>대기에 산소가 처음으로 쌓이기 시작한 사건</span></div>
+    <div class="card"><b>오존층과 육상 진출</b><span>산소가 만든 방패 아래 생물이 땅으로</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 네 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 남세균 -->
+<section class="slide" id="s-cyano" data-title="남세균이 산소를 만들다" data-part="① 산소가 바다로">
+  <p class="kicker">① 산소는 먼저 바다로 · 약 27억 년 전</p>
+  <h2>바다에서 산소를 뿜기 시작한 생물</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 460" width="560" height="460" aria-label="얕은 바다에서 남세균이 쌓은 스트로마톨라이트와 올라가는 산소 거품">
+      <defs>
+        <linearGradient id="s4-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+        <linearGradient id="s4-st" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#94d82d"/><stop offset=".25" stop-color="#a68a64"/><stop offset="1" stop-color="#6f5a3c"/></linearGradient>
+      </defs>
+      <rect x="0" y="40" width="560" height="380" rx="18" fill="url(#s4-sea)"/>
+      <rect x="0" y="380" width="560" height="60" rx="10" fill="#c9a66b"/>
+      <g fill="url(#s4-st)">
+        <path d="M70 390 Q70 250 140 250 Q210 250 210 390 Z"/><path d="M230 390 Q230 200 320 200 Q410 200 410 390 Z"/><path d="M430 390 Q430 280 480 280 Q530 280 530 390 Z"/>
+      </g>
+      <g stroke="#5c4a30" stroke-width="2" fill="none" opacity=".6">
+        <path d="M90 360 Q140 300 190 360"/><path d="M85 330 Q140 270 195 330"/><path d="M255 360 Q320 260 385 360"/><path d="M250 320 Q320 220 390 320"/><path d="M450 360 Q480 310 510 360"/>
+      </g>
+      <g data-step="1" fill="#fff" stroke="#1864ab" stroke-width="2">
+        <circle cx="140" cy="220" r="10"/><circle cx="150" cy="170" r="8"/><circle cx="320" cy="170" r="11"/><circle cx="310" cy="120" r="9"/><circle cx="330" cy="80" r="7"/><circle cx="480" cy="250" r="9"/><circle cx="470" cy="200" r="7"/>
+      </g>
+      <text x="350" y="110" font-size="30" font-weight="900" fill="#fff" data-step="1">O₂</text>
+      <text x="280" y="430" font-size="23" font-weight="900" fill="#5c4a30" text-anchor="middle">스트로마톨라이트 · 남세균이 쌓은 층 구조</text>
+      <text x="556" y="28" font-size="18" fill="#7b8598" text-anchor="end">⚠ 크기는 과장</text>
+    </svg>
+    <div>
+      <p class="big" data-step="1">약 27억 년 전, 바다의 <b class="blank" data-n="1" data-step="1">남세균</b>이<br>광합성으로 산소를 만든다</p>
+      <p class="small" data-step="1">남세균이 겹겹이 쌓은 층 구조가 스트로마톨라이트</p>
+      <p class="big mt2 c-red" data-step="2">그런데 산소는 곧바로 대기로 가지 않았다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>약 27억 년 전 얕은 바다입니다. 돌기둥처럼 생긴 것이 스트로마톨라이트, 미생물이 겹겹이 쌓은 층 구조예요.</p>
+    <p data-at="1">이것을 쌓은 생물이 빈칸 1번, 남세균. 광합성으로 산소를 내놓은 최초의 생물입니다.</p>
+    <p data-at="2">그런데 산소는 만들어지자마자 대기로 가지 않습니다. 어디로 갔을까요? 학생에게 물어보고 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 5 소모처 -->
+<section class="slide" id="s-sink" data-title="산소를 먹어 치운 것들" data-part="① 산소가 바다로">
+  <p class="kicker">① 산소는 먼저 바다로 · 산소의 수지</p>
+  <h2>만든 산소를 먼저 먹어 치운 것들</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="남세균이 만든 산소가 바닷속 철 이온과 화산 기체에 먼저 소모되고, 남는 것만 대기로 간다">
+    <defs>
+      <marker id="s5-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f9e44"/></marker>
+      <marker id="s5-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c92a2a"/></marker>
+      <marker id="s5-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#74c0fc"/></marker>
+    </defs>
+    <rect x="20" y="140" width="280" height="120" rx="20" fill="#ebfbee" stroke="#2f9e44" stroke-width="4"/>
+    <text x="160" y="195" font-size="30" font-weight="900" fill="#2b8a3e" text-anchor="middle">남세균</text>
+    <text x="160" y="235" font-size="24" font-weight="800" fill="#2b8a3e" text-anchor="middle">산소 생산</text>
+    <line x1="300" y1="200" x2="470" y2="200" stroke="#2f9e44" stroke-width="12" marker-end="url(#s5-g)"/>
+    <text x="385" y="180" font-size="28" font-weight="900" fill="#2b8a3e" text-anchor="middle">O₂</text>
+    <g data-step="1">
+      <rect x="490" y="40" width="430" height="140" rx="20" fill="#fff0f0" stroke="#c92a2a" stroke-width="4"/>
+      <text x="705" y="98" font-size="29" font-weight="900" fill="#c92a2a" text-anchor="middle">바닷속 철 이온 Fe²⁺</text>
+      <text x="705" y="140" font-size="23" font-weight="800" fill="#862e2e" text-anchor="middle">산소와 만나 산화철로 가라앉는다</text>
+    </g>
+    <g data-step="2">
+      <rect x="490" y="220" width="430" height="140" rx="20" fill="#f8f0fc" stroke="#862e9c" stroke-width="4"/>
+      <text x="705" y="278" font-size="29" font-weight="900" fill="#862e9c" text-anchor="middle">화산 기체 H₂ · H₂S</text>
+      <text x="705" y="320" font-size="23" font-weight="800" fill="#5f2a6e" text-anchor="middle">산소와 반응해 산소를 없앤다</text>
+    </g>
+    <g data-step="3">
+      <line x1="920" y1="200" x2="1110" y2="200" stroke="#74c0fc" stroke-width="7" stroke-dasharray="14 9" marker-end="url(#s5-b)"/>
+      <rect x="1120" y="130" width="260" height="140" rx="20" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="4"/>
+      <text x="1250" y="190" font-size="30" font-weight="900" fill="#1864ab" text-anchor="middle">대기</text>
+      <text x="1250" y="232" font-size="22" font-weight="800" fill="#1864ab" text-anchor="middle">소모처가 다 찬 뒤에야</text>
+    </g>
+  </svg>
+  <p class="big" data-step="1">산소를 가장 먼저 소모한 것: 바닷속 <b class="blank" data-n="2" data-step="1">철 이온</b>(Fe²⁺)</p>
+  <p class="big" data-step="3">산소는 소모처를 다 채운 <span class="c-blue">뒤에야</span> 대기에 쌓인다</p>
+  <aside class="script">
+    <p>산소의 수지를 따져 봅시다. 남세균이 만든 산소가 왼쪽에서 들어옵니다.</p>
+    <p data-at="1">그 무렵 바다에는 산소가 없어서 철이 이온으로 잔뜩 녹아 있었어요. 산소는 이 철과 먼저 만나 산화철이 됩니다. 빈칸 2번, 철 이온.</p>
+    <p data-at="2">화산이 내뿜는 수소, 황화 수소 같은 기체도 산소를 먹어 치웁니다.</p>
+    <p data-at="3">이 소모처가 다 찬 뒤에야 남는 산소가 대기에 쌓입니다. 단원 화면에서 생산 속도와 소모 속도를 바꿔 본 장면이 바로 이것입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 호상철광층 -->
+<section class="slide" id="s-bif" data-title="호상철광층이 쌓이다" data-part="① 산소가 바다로">
+  <p class="kicker">① 산소는 먼저 바다로 · 바다 밑의 영수증</p>
+  <h2>가라앉은 산화철이 줄무늬로</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 470" width="560" height="470" aria-label="바닷물 속 철 이온이 산소와 만나 산화철로 가라앉아 해저에 줄무늬로 쌓인다">
+      <defs>
+        <linearGradient id="s6-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#4dabf7"/></linearGradient>
+        <marker id="s6-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a61e4d"/></marker>
+      </defs>
+      <rect x="0" y="0" width="560" height="250" rx="16" fill="url(#s6-sea)"/>
+      <g font-size="22" font-weight="900" fill="#1864ab"><text x="60" y="60">Fe²⁺</text><text x="250" y="90">Fe²⁺</text><text x="420" y="55">Fe²⁺</text><text x="150" y="150">Fe²⁺</text><text x="380" y="150">Fe²⁺</text></g>
+      <g data-step="1">
+        <g fill="#c92a2a"><circle cx="90" cy="200" r="7"/><circle cx="200" cy="215" r="6"/><circle cx="300" cy="195" r="7"/><circle cx="410" cy="210" r="6"/><circle cx="480" cy="190" r="7"/></g>
+        <g stroke="#a61e4d" stroke-width="3" marker-end="url(#s6-m)"><line x1="90" y1="160" x2="90" y2="190"/><line x1="300" y1="160" x2="300" y2="186"/><line x1="480" y1="150" x2="480" y2="180"/></g>
+        <text x="280" y="242" font-size="22" font-weight="900" fill="#862e2e" text-anchor="middle">산소 + 철 이온 → 산화철이 가라앉음</text>
+      </g>
+      <g data-step="2" id="s6-bands"></g>
+      <text x="556" y="465" font-size="18" fill="#7b8598" text-anchor="end">⚠ 층 두께는 과장 · 실제 mm~cm</text>
+    </svg>
+    <div>
+      <p data-step="1">산소가 녹아 있던 철 이온을 <b class="c-red">산화철</b>로 가라앉힘</p>
+      <p class="big" data-step="2">붉은 산화철 층 + 규질 층이 번갈아<br>→ <b class="blank" data-n="3" data-step="2">호상철광층</b></p>
+      <p class="small mt" data-step="3">왜 층층이 반복되는지는 아직 정설이 없다 (남세균의 계절적 번성, 열수 활동의 주기 등 여러 가설)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>바닷물에 녹아 있는 철 이온입니다.</p>
+    <p data-at="1">산소가 퍼지면 철 이온이 산화되어 녹지 못하는 산화철이 되고, 바닥으로 가라앉습니다.</p>
+    <p data-at="2">붉은 산화철 층과 어두운 규질 층이 번갈아 쌓인 것이 빈칸 3번, 호상철광층. 산소가 바다에서 소모되던 기간의 영수증인 셈입니다.</p>
+    <p data-at="3">줄무늬가 왜 반복되는지는 아직 논쟁 중이라는 점을 솔직히 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 7 산소 곡선 -->
+<section class="slide" id="s-curve" data-title="대기 산소 농도 곡선" data-part="② 산소가 대기로">
+  <p class="kicker">② 산소가 대기로 · 지질 기록으로 복원한 곡선</p>
+  <h2>산소는 두 번 크게 늘었다</h2>
+  <svg class="graph" id="o2Svg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="46억 년 전부터 지금까지 대기 산소 농도 추정 곡선"></svg>
+  <div class="cols" style="gap:10px 40px;margin-top:6px">
+    <p data-step="1">바닷속 철이 바닥난 약 <b class="blank" data-n="4" data-step="1">24</b>억 년 전 → <b class="blank" data-n="5" data-step="2">대산소화 사건</b></p>
+    <p data-step="3">두 번째 증가: 약 <b class="blank" data-n="6" data-step="3">6</b>억 년 전</p>
+  </div>
+  <p class="note">곡선의 값은 지질 증거로 복원한 추정값이라 연구자마다 차이가 있습니다(단원 화면의 곡선을 그대로 옮김).</p>
+  <aside class="script">
+    <p>가로축은 시간, 왼쪽이 46억 년 전, 오른쪽이 지금입니다. 세로축은 대기 중 산소 농도, 지금은 21%예요. 처음 20억 년 넘게 거의 0입니다.</p>
+    <p data-at="1">남세균이 산소를 만들기 시작한 뒤에도 한참을 버티다가, 바닷속 철이 거의 바닥난 빈칸 4번, 약 24억 년 전부터 오르기 시작합니다.</p>
+    <p data-at="2">이것이 빈칸 5번, 대산소화 사건입니다. 호상철광층이 그 전후에 몰려 있는 까닭이 여기 있어요.</p>
+    <p data-at="3">한동안 낮게 머물다 빈칸 6번, 약 6억 년 전에 다시 크게 늘어납니다. 약 3억 년 전에는 지금보다 높은 30% 안팎까지 올랐다는 것도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 8 확인 -->
+<section class="slide" id="s-check1" data-title="그 뒤로는 왜 안 생겼을까" data-part="② 산소가 대기로">
+  <p class="kicker">② 산소가 대기로 · 확인</p>
+  <h2>호상철광층이 그 뒤로 거의 안 생긴 까닭은?</h2>
+  <div class="opts" style="max-width:1300px">
+    <div class="opt wrong" data-step="1">① 지구에 있던 철을 그때 모두 써 버려 남지 않았다</div>
+    <div class="opt right" data-step="1">② 산소가 퍼진 바다에서는 철이 녹아 있지 못하고 곧바로 가라앉아 쌓일 만큼 모이지 않는다</div>
+    <div class="opt wrong" data-step="1">③ 그 뒤로 남세균이 멸종해 산소를 만들지 못했다</div>
+    <div class="opt wrong" data-step="1">④ 그 뒤로 화산 활동이 완전히 멈추어 철이 공급되지 않았다</div>
+  </div>
+  <p class="why mt" data-step="2">지구의 철은 대부분 핵에 있습니다. 문제는 철의 양이 아니라 <b>바닷물에 녹아 있을 수 있는가</b>입니다. 남세균도 화산도 지금까지 이어지고 있습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. 산소가 없는 바다에서만 철 이온이 녹은 채 오래 모일 수 있었습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 오존층 -->
+<section class="slide" id="s-ozone" data-title="산소가 오존층을 만들다" data-part="③ 오존층과 육상">
+  <p class="kicker">③ 오존층과 육상 진출 · 산소가 만든 방패</p>
+  <h2>산소가 쌓이자 하늘에 방패가 생겼다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="산소 분자가 자외선을 받아 쪼개졌다가 다른 산소 분자와 붙어 오존이 된다">
+    <defs>
+      <radialGradient id="s9-o" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#c92a2a"/></radialGradient>
+      <marker id="s9-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+      <marker id="s9-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker>
+    </defs>
+    <path d="M60 40 q14 20 0 40 q-14 20 0 40 q14 20 0 40" stroke="#7048e8" stroke-width="6" fill="none" marker-end="url(#s9-v)"/>
+    <text x="90" y="70" font-size="25" font-weight="900" fill="#7048e8">자외선</text>
+    <g><circle cx="150" cy="250" r="34" fill="url(#s9-o)"/><circle cx="205" cy="250" r="34" fill="url(#s9-o)"/><text x="178" y="320" font-size="27" font-weight="900" fill="#161b28" text-anchor="middle">O₂</text></g>
+    <g data-step="1">
+      <line x1="270" y1="250" x2="390" y2="250" stroke="#495057" stroke-width="6" marker-end="url(#s9-m)"/>
+      <circle cx="450" cy="230" r="34" fill="url(#s9-o)"/><circle cx="540" cy="275" r="34" fill="url(#s9-o)"/>
+      <text x="495" y="340" font-size="27" font-weight="900" fill="#161b28" text-anchor="middle">O + O (쪼개짐)</text>
+    </g>
+    <g data-step="2">
+      <line x1="610" y1="250" x2="730" y2="250" stroke="#495057" stroke-width="6" marker-end="url(#s9-m)"/>
+      <text x="670" y="225" font-size="23" font-weight="800" fill="#495057" text-anchor="middle">+ O₂</text>
+      <circle cx="800" cy="265" r="34" fill="url(#s9-o)"/><circle cx="855" cy="265" r="34" fill="url(#s9-o)"/><circle cx="828" cy="218" r="34" fill="url(#s9-o)"/>
+      <text x="828" y="340" font-size="27" font-weight="900" fill="#161b28" text-anchor="middle">O₃</text>
+    </g>
+    <g data-step="3">
+      <rect x="980" y="20" width="400" height="340" rx="20" fill="#f1f3f5"/>
+      <rect x="980" y="110" width="400" height="70" fill="#d0bfff" opacity=".8"/>
+      <text x="1180" y="155" font-size="25" font-weight="900" fill="#5f3dc4" text-anchor="middle">오존층 (약 20~30 km)</text>
+      <rect x="980" y="300" width="400" height="60" rx="10" fill="#8d6e63"/>
+      <text x="1180" y="338" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">지표</text>
+      <text x="1000" y="60" font-size="22" font-weight="800" fill="#495057">성층권</text>
+    </g>
+  </svg>
+  <p class="big" data-step="2">산소 분자가 자외선을 받아 쪼개졌다 다시 붙어 → <b class="blank" data-n="7" data-step="2">오존</b>(O₃)</p>
+  <p class="big" data-step="3">오존이 모인 곳: <b class="blank" data-n="8" data-step="3">성층권</b>의 오존층</p>
+  <aside class="script">
+    <p>대기에 산소가 쌓이자 뜻밖의 일이 일어납니다. 산소 분자 O₂에 자외선이 닿습니다.</p>
+    <p data-at="1">자외선의 에너지로 산소 분자가 산소 원자 두 개로 쪼개집니다.</p>
+    <p data-at="2">이 산소 원자가 다른 산소 분자와 붙으면 빈칸 7번, 오존 O₃이 됩니다.</p>
+    <p data-at="3">오존은 빈칸 8번, 성층권에 많이 모여 오존층을 이룹니다. 높이 값은 대략이라고 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 육상 진출 -->
+<section class="slide" id="s-land" data-title="자외선이 막히자 육상으로" data-part="③ 오존층과 육상">
+  <p class="kicker">③ 오존층과 육상 진출</p>
+  <h2>방패가 생기자 생물이 땅으로 올라왔다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="오존층이 없을 때는 자외선이 지표까지 오고, 오존층이 생기면 자외선이 막혀 생물이 땅으로 올라온다">
+    <defs>
+      <linearGradient id="s10-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+      <marker id="s10-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker>
+    </defs>
+    <rect x="0" y="0" width="680" height="400" rx="18" fill="#fff4e6"/>
+    <rect x="720" y="0" width="680" height="400" rx="18" fill="#e7f5ff"/>
+    <text x="340" y="40" font-size="27" font-weight="900" fill="#d9480f" text-anchor="middle">오존층이 거의 없을 때</text>
+    <text x="1060" y="40" font-size="27" font-weight="900" fill="#1864ab" text-anchor="middle" data-step="1">오존층이 생긴 뒤</text>
+    <g stroke="#7048e8" stroke-width="6" fill="none" marker-end="url(#s10-v)">
+      <path d="M120 70 q12 18 0 36 q-12 18 0 36 q12 18 0 36 q-12 18 0 36 q12 18 0 36"/><path d="M300 70 q12 18 0 36 q-12 18 0 36 q12 18 0 36 q-12 18 0 36 q12 18 0 36"/><path d="M480 70 q12 18 0 36 q-12 18 0 36 q12 18 0 36 q-12 18 0 36 q12 18 0 36"/>
+    </g>
+    <path d="M0 290 L360 290 L360 400 L0 400 Z" fill="#a1887f"/><path d="M360 300 L680 300 L680 400 L360 400 Z" fill="url(#s10-sea)"/>
+    <text x="180" y="350" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">생물이 없는 맨땅</text>
+    <text x="520" y="355" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">생물은 물속에만</text>
+    <g data-step="1">
+      <rect x="720" y="80" width="680" height="50" fill="#d0bfff" opacity=".85"/>
+      <text x="1380" y="114" font-size="22" font-weight="900" fill="#5f3dc4" text-anchor="end">오존층</text>
+      <g stroke="#7048e8" stroke-width="6" fill="none"><path d="M850 30 q12 18 0 36 q-12 18 0 30"/><path d="M1030 30 q12 18 0 36 q-12 18 0 30"/><path d="M1210 30 q12 18 0 36 q-12 18 0 30"/></g>
+      <path d="M720 290 L1080 290 L1080 400 L720 400 Z" fill="#8bc34a"/><path d="M1080 300 L1400 300 L1400 400 L1080 400 Z" fill="url(#s10-sea)"/>
+      <g fill="#2f9e44"><path d="M790 290 q10 -60 20 0z"/><path d="M840 290 q12 -80 24 0z"/><path d="M900 290 q10 -55 20 0z"/><path d="M960 290 q14 -90 28 0z"/><path d="M1030 290 q10 -60 20 0z"/></g>
+      <text x="900" y="350" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">식물·동물이 땅으로</text>
+    </g>
+    <text x="1392" y="392" font-size="17" fill="#495057" text-anchor="end">⚠ 단순화한 그림</text>
+  </svg>
+  <p class="big" data-step="1">오존층이 <b class="blank" data-n="9" data-step="1">자외선</b>을 막아 준다 → 생물이 <b class="blank" data-n="10" data-step="2">육상</b>으로 진출</p>
+  <p class="note" data-step="2">단원 화면의 '자외선 1% 아래가 되는 산소 약 14%'는 수업용 값입니다. 실제로는 산소가 대기의 약 2%만 되어도 오존층이 자외선을 상당히 막았다고 봅니다.</p>
+  <aside class="script">
+    <p>오존층이 없으면 강한 자외선이 지표까지 그대로 옵니다. 자외선은 생물의 DNA를 망가뜨려서, 생물은 자외선을 막아 주는 물속에만 살 수 있었어요.</p>
+    <p data-at="1">오존층이 생기자 빈칸 9번, 자외선이 막힙니다.</p>
+    <p data-at="2">그 방패 아래에서 생물이 빈칸 10번, 육상으로 진출합니다. 곡선에서 약 4억 년 남짓 전이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 세 권역 -->
+<section class="slide soft" id="s-order" data-title="산소가 바꾼 세 권역" data-part="③ 오존층과 육상">
+  <p class="kicker">③ 오존층과 육상 진출 · 사건의 순서</p>
+  <h2>산소 하나가 권역을 차례로 바꿨다</h2>
+  <div class="chain6">
+    <div class="st bio"><i>1 · 생물권</i><h3>남세균의 광합성</h3><p>바다에서 산소를 만들기 시작</p></div>
+    <div class="st hyd" data-step="1"><i>2 · <b class="blank" data-n="11" data-step="1">수권</b></i><h3>바닷속 철이 산화</h3><p>철 이온이 산화철로 가라앉음</p></div>
+    <div class="st geo" data-step="2"><i>3 · <b class="blank" data-n="12" data-step="2">지권</b></i><h3>호상철광층</h3><p>산화철이 해저에 줄무늬로 쌓임</p></div>
+    <div class="st atm" data-step="3"><i>4 · <b class="blank" data-n="13" data-step="3">기권</b></i><h3>대산소화 사건</h3><p>철이 바닥나자 대기에 산소가 쌓임</p></div>
+    <div class="st atm" data-step="4"><i>5 · 기권</i><h3>오존층</h3><p>성층권에 오존층이 생김</p></div>
+    <div class="st bio" data-step="4"><i>6 · 생물권</i><h3>육상 진출</h3><p>자외선이 막히자 생물이 땅으로</p></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 마지막 순서 맞추기 미션입니다. 출발점은 생물권, 남세균이에요.</p>
+    <p data-at="1">산소가 먼저 바꾼 곳은 빈칸 11번, 수권. 바닷속 철이 산화되었습니다.</p>
+    <p data-at="2">가라앉은 산화철이 빈칸 12번, 지권에 호상철광층을 남겼습니다.</p>
+    <p data-at="3">철이 바닥나자 빈칸 13번, 기권에 산소가 쌓입니다.</p>
+    <p data-at="4">그 산소가 오존층을 만들고, 다시 생물권이 땅으로 넓어집니다. 생물이 하늘을 바꾸고, 하늘이 다시 생물이 살 곳을 넓혔다고 정리합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>줄무늬는 '산소가 바다를 먼저 채운 기록'</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">약 27억 년 전 <b>남세균</b>의 광합성으로 산소가 생기기 시작</li>
+    <li data-k="2" data-step="2">산소는 먼저 바닷속 철 이온을 산화 → 산화철이 쌓여 <b>호상철광층</b></li>
+    <li data-k="3" data-step="3">철이 바닥난 약 24억 년 전부터 대기에 산소가 쌓임 (<b>대산소화 사건</b>), 약 6억 년 전 다시 크게 증가</li>
+    <li data-k="4" data-step="4">산소 → 성층권 <b>오존층</b> → 자외선 차단 → 생물의 <b>육상 진출</b></li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p>
+    <p data-at="4">표지의 질문, 붉은 줄무늬는 무엇의 기록인가? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 남세균이 만든 산소에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 만들어지자마자 대기에 쌓였다</div>
+        <div class="opt right" data-step="1">㉡ 먼저 바닷속 철 이온을 산화시켰다</div>
+        <div class="opt wrong" data-step="1">㉢ 처음부터 오존층을 만들었다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 생물이 육지로 올라올 수 있게 된 직접적인 까닭은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 바닷물이 줄어 육지가 넓어졌다</div>
+        <div class="opt right" data-step="2">㉡ 오존층이 자외선을 막아 주었다</div>
+        <div class="opt wrong" data-step="2">㉢ 호상철광층이 땅을 덮었다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 대기에 쌓인 것은 소모처가 찬 뒤입니다.</p>
+    <p data-at="2">2번은 ㉡.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「25억 년 된 줄무늬」</h2>
+  <div class="cols">
+    <div class="card"><h3>산소 수지를 직접 맞춰 보세요</h3><p>산소 생산과 소모의 균형, 산소 농도 곡선 읽기, 오존층과 자외선 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 눈덩이 지구를 녹인 것</h3><p>적도까지 얼어붙었던 지구가 어떻게 다시 녹았는지, 물과 탄소의 순환으로 추적합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function bands(g, x0, x1, y0, n, h0, skew) {      // 붉은 산화철 층과 어두운 규질 층
+    var s = "";
+    for (var i = 0; i < n; i++) {
+      var y = y0 + i * h0, red = i % 2 === 0, hh = h0 * (red ? (0.8 + (i * 37 % 5) / 10) : 1);
+      var c = red ? (i % 4 === 0 ? "#c0392b" : "#a93226") : (i % 3 === 0 ? "#4a4a4f" : "#5b5b61");
+      s += "<path d='M" + x0 + " " + y + " L" + x1 + " " + y + " L" + x1 + " " + (y + hh) + " L" + x0 + " " + (y + hh) + " Z' fill='" + c + "'/>";
+    }
+    g.innerHTML = s;
+  }
+  bands(document.getElementById("c2-bands"), 520, 1000, 130, 22, 15);
+  bands(document.getElementById("s6-bands"), 0, 560, 250, 13, 14.5);
+
+  /* 대기 산소 농도 곡선 — 단원 화면 episodes.js 의 CURVE 값 */
+  var CURVE = [[46, 0.0001], [24, 0.0001], [20, 2], [8, 2], [5.4, 15], [3, 30], [2, 15], [0, 21]];
+  var svg = document.getElementById("o2Svg"), X0 = 90, X1 = 1360, Y0 = 340, Y1 = 30;
+  function X(a) { return X0 + (46 - a) / 46 * (X1 - X0); }
+  function Y(p) { return Y0 - p / 35 * (Y0 - Y1); }
+  var d = "M" + CURVE.map(function (c) { return X(c[0]).toFixed(1) + " " + Y(c[1]).toFixed(1); }).join(" L");
+  var h = "";
+  h += "<g stroke='#e8edf4' stroke-width='2'>" + [10, 20, 30].map(function (p) { return "<line x1='" + X0 + "' y1='" + Y(p) + "' x2='" + X1 + "' y2='" + Y(p) + "'/>"; }).join("") + "</g>";
+  h += "<line x1='" + X0 + "' y1='" + Y(21) + "' x2='" + X1 + "' y2='" + Y(21) + "' stroke='#adb5bd' stroke-width='2' stroke-dasharray='8 6'/><text x='" + (X1 - 6) + "' y='" + (Y(21) - 8) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>지금 21%</text>";
+  h += "<path d='" + d + " L" + X(0) + " " + Y0 + " L" + X(46) + " " + Y0 + " Z' fill='rgba(28,126,214,.15)'/>";
+  h += "<path d='" + d + "' fill='none' stroke='#1462d8' stroke-width='6' stroke-linejoin='round'/>";
+  h += "<g data-step='1'><line x1='" + X(24) + "' y1='" + Y1 + "' x2='" + X(24) + "' y2='" + Y0 + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='8 6'/>";
+  h += "<text x='" + (X(24) - 10) + "' y='" + (Y1 + 30) + "' font-size='24' font-weight='900' fill='#e8590c' text-anchor='end'>약 24억 년 전</text>";
+  h += "<rect x='" + X(27) + "' y='" + (Y0 - 70) + "' width='" + (X(18) - X(27)) + "' height='70' fill='rgba(192,57,43,.18)'/><text x='" + X(22.5) + "' y='" + (Y0 - 80) + "' font-size='21' font-weight='800' fill='#a93226' text-anchor='middle'>호상철광층이 몰린 때</text></g>";
+  h += "<g data-step='3'><line x1='" + X(6) + "' y1='" + Y1 + "' x2='" + X(6) + "' y2='" + Y0 + "' stroke='#7048e8' stroke-width='3' stroke-dasharray='8 6'/>";
+  h += "<text x='" + (X(6) - 10) + "' y='" + (Y1 + 30) + "' font-size='24' font-weight='900' fill='#7048e8' text-anchor='end'>약 6억 년 전</text>";
+  h += "<circle cx='" + X(3) + "' cy='" + Y(30) + "' r='9' fill='#1462d8'/><text x='" + (X(3) + 14) + "' y='" + (Y(30) + 6) + "' font-size='20' font-weight='800' fill='#1462d8'>최고 약 30%</text></g>";
+  h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/>";
+  [46, 40, 30, 20, 10, 0].forEach(function (a) { h += "<line x1='" + X(a) + "' y1='" + Y0 + "' x2='" + X(a) + "' y2='" + (Y0 + 12) + "' stroke='#161b28' stroke-width='3'/><text x='" + X(a) + "' y='" + (Y0 + 38) + "' font-size='22' font-weight='800' fill='#161b28' text-anchor='middle'>" + (a ? a : "지금") + "</text>"; });
+  [0, 10, 20, 30].forEach(function (p) { h += "<text x='" + (X0 - 12) + "' y='" + (Y(p) + 8) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='end'>" + p + "</text>"; });
+  h += "<text x='" + X1 + "' y='" + (Y0 + 70) + "' font-size='21' font-weight='800' fill='#5f6b80' text-anchor='end'>시간 (억 년 전)</text>";
+  h += "<text x='" + X0 + "' y='" + (Y0 + 70) + "' font-size='21' font-weight='800' fill='#5f6b80'>세로: 대기 중 산소 농도 (%)</text>";
+  svg.innerHTML = h;
+})();
+</script>
+</body>
+</html>

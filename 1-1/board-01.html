@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 지구의 탄생 (지구시스템과학1 Ⅰ-1 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  @keyframes pIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .current .art .pl { animation: pIn 1s ease both; }
+  .current .art .pl2 { animation-delay: .25s; } .current .art .pl3 { animation-delay: .5s; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pc { border-radius: 24px; padding: 22px 26px; }
+  .pc h3 { font-size: 36px; margin: 0 0 8px; }
+  .pc .t { font-size: 46px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
+  .pc ul { margin: 12px 0 0; padding-left: 24px; }
+  .pc li { font-size: 24px; line-height: 1.5; margin: 0 0 2px; }
+  .pc.ve { background: #fff1dc; } .pc.ea { background: #e3f1ff; } .pc.ma { background: #ffe6dc; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .vs .card { padding: 24px 30px; }
+  .vs .step { font-size: 27px; padding: 12px 18px; background: #fff; border-radius: 14px; margin-bottom: 10px; line-height: 1.4; }
+  .vs .ar { text-align: center; font-size: 26px; color: var(--dim); font-weight: 900; margin: -4px 0 6px; line-height: 1; }
+  .spheres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
+  .sp { border-radius: 22px; padding: 22px 22px 18px; min-height: 330px; border-top: 12px solid var(--line); background: var(--soft); }
+  .sp .ic { font-size: 54px; }
+  .sp h3 { font-size: 34px; margin: 8px 0 6px; }
+  .sp p { font-size: 25px; line-height: 1.45; color: var(--mute); margin: 0; }
+  .sp.geo { border-top-color: #8d6e63; } .sp.atm { border-top-color: #74c0fc; } .sp.hyd { border-top-color: #1c7ed6; } .sp.bio { border-top-color: #2f9e44; }
+  .buckets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+  .bucket { background: #fff; border-radius: 20px; padding: 16px 18px; border-top: 10px solid var(--line); min-height: 420px; }
+  .bucket h3 { font-size: 30px; margin-bottom: 10px; }
+  .bucket .it { font-size: 22px; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--soft); margin-bottom: 8px; line-height: 1.38; }
+  .bucket.ea { border-top-color: #1c7ed6; } .bucket.ve { border-top-color: #f08c00; } .bucket.ma { border-top-color: #d9480f; } .bucket.me { border-top-color: #868e96; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .seq { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 25px; font-weight: 800; }
+  .seq span { background: #fff; border: 3px solid var(--line); border-radius: 14px; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="태양 옆에 나란히 놓인 금성, 지구, 화성">
+      <defs>
+        <radialGradient id="c1-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe066"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="c1-ve" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#e9c46a"/><stop offset="1" stop-color="#8a6a2a"/></radialGradient>
+        <radialGradient id="c1-ea" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#a5d8ff"/><stop offset=".55" stop-color="#1c7ed6"/><stop offset="1" stop-color="#0b2f57"/></radialGradient>
+        <radialGradient id="c1-ma" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#ffc9a8"/><stop offset=".55" stop-color="#d9480f"/><stop offset="1" stop-color="#5c1e05"/></radialGradient>
+      </defs>
+      <circle cx="40" cy="260" r="260" fill="url(#c1-sun)"/>
+      <g class="pl"><circle cx="560" cy="270" r="118" fill="url(#c1-ve)"/>
+        <path d="M455 230 Q560 205 665 236 M448 280 Q560 300 672 276" stroke="#fff8e1" stroke-width="10" fill="none" opacity=".45"/></g>
+      <g class="pl pl2"><circle cx="900" cy="270" r="124" fill="url(#c1-ea)"/>
+        <path d="M830 220 q30 -30 70 -10 q20 30 -10 50 q-40 10 -60 -40z M920 290 q40 -10 60 20 q-10 40 -50 40 q-30 -20 -10 -60z" fill="#69db7c" opacity=".8"/>
+        <path d="M800 250 Q900 225 1000 248" stroke="#fff" stroke-width="9" fill="none" opacity=".6"/></g>
+      <g class="pl pl3"><circle cx="1200" cy="270" r="64" fill="url(#c1-ma)"/>
+        <circle cx="1185" cy="252" r="9" fill="#7a2a08" opacity=".5"/><circle cx="1215" cy="290" r="6" fill="#7a2a08" opacity=".5"/></g>
+      <g font-size="30" font-weight="900" text-anchor="middle">
+        <text x="560" y="440" fill="#ffe8a3">금성</text><text x="900" y="440" fill="#a5d8ff">지구</text><text x="1200" y="440" fill="#ffc9a8">화성</text>
+      </g>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 태양과 행성의 크기·거리는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학1 · Ⅰ-1 지구의 탄생과 진화 · 01</p>
+    <h1>지구의 탄생</h1>
+    <p class="sub" data-step="1">같은 재료로 태어난 세 행성, 무엇이 길을 갈랐을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 46억 년 전 지구가 태어나 핵·맨틀·지각, 대기, 바다를 갖추기까지를 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문은 오늘 마지막에 다시 답합니다. 지금은 예상만 해 두게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="세 행성의 갈림길" data-part="도입">
+  <p class="kicker">도입 · 세 행성의 갈림길</p>
+  <h2>형제인데 너무 다르다</h2>
+  <div class="trio">
+    <div class="pc ve"><h3>금성</h3><div class="t">약 462 ℃</div><ul><li>대기압 약 92기압</li><li>대기의 96%가 이산화 탄소</li><li>물은 거의 없음</li></ul></div>
+    <div class="pc ea"><h3>지구</h3><div class="t">약 15 ℃</div><ul><li>대기압 1기압</li><li>표면의 71%가 액체 바다</li><li>생명체가 산다</li></ul></div>
+    <div class="pc ma"><h3>화성</h3><div class="t">약 −63 ℃</div><ul><li>대기압 약 0.006기압</li><li>물이 흐른 지형만 남음</li><li>지금은 얼음뿐</li></ul></div>
+  </div>
+  <div class="card yel mt" data-step="1">
+    <p class="q" style="margin-bottom:8px !important">같은 재료로 태어난 세 행성이 다른 길을 간 가장 큰 까닭은?</p>
+    <p style="margin:0">㉠ 처음부터 재료가 달랐다 &nbsp; ㉡ 태양으로부터의 거리와 행성의 크기가 달랐다 &nbsp; ㉢ 나중에 큰 천체가 부딪혀 운명이 갈렸다</p>
+  </div>
+  <aside class="script">
+    <p>46억 년 전, 태양계 성운의 같은 먼지 구름에서 세 행성이 거의 동시에 태어났습니다. 재료도 태어난 방식도 비슷했는데, 지금은 이렇게 다릅니다.</p>
+    <p data-at="1">㉠㉡㉢ 가운데 하나에 손을 들게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>미행성 충돌</b><span>작은 천체가 끝없이 부딪혀 지구를 키우고 달군다</span></div>
+    <div class="card"><b>마그마 바다</b><span>지표 전체가 녹아 흐르던 초기 지구</span></div>
+    <div class="card"><b>층상 분화</b><span>밀도에 따라 핵·맨틀·지각으로 나뉨</span></div>
+    <div class="card"><b>원시 대기와 원시 바다</b><span>화산 기체가 대기가 되고, 수증기가 비가 되어 바다로</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 마그마 바다 -->
+<section class="slide" id="s-magma" data-title="미행성 충돌과 마그마 바다" data-part="① 지구의 탄생">
+  <p class="kicker">① 지구의 탄생 · 갓 태어난 원시 지구</p>
+  <h2>지표 전체가 녹아 흐르던 때</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 470" width="560" height="470" aria-label="미행성이 쏟아지는 원시 지구와 식어서 지각이 생긴 지구">
+      <defs>
+        <radialGradient id="s4-hot" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3bf"/><stop offset=".45" stop-color="#ff922b"/><stop offset="1" stop-color="#a61e0a"/></radialGradient>
+        <radialGradient id="s4-cool" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#a1887f"/><stop offset=".6" stop-color="#5d4037"/><stop offset="1" stop-color="#2e1d17"/></radialGradient>
+        <radialGradient id="s4-rock" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ced4da"/><stop offset="1" stop-color="#495057"/></radialGradient>
+        <marker id="s4-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      </defs>
+      <circle cx="280" cy="250" r="170" fill="url(#s4-hot)" data-hide="2"/>
+      <g data-step="2">
+        <circle cx="280" cy="250" r="170" fill="url(#s4-cool)"/>
+        <path d="M150 180 l40 -30 l50 20 l-20 40 z M300 300 l60 -20 l30 40 l-50 30 z M210 300 l30 10 l-10 40 l-40 -10z" fill="#ff922b" opacity=".55"/>
+        <text x="280" y="458" font-size="26" font-weight="900" fill="#5d4037" text-anchor="middle">식으면서 지각이 굳는다</text>
+      </g>
+      <g data-hide="2">
+        <g stroke="#e8590c" stroke-width="5" marker-end="url(#s4-m)">
+          <line x1="40" y1="40" x2="140" y2="120"/><line x1="520" y1="60" x2="420" y2="130"/><line x1="530" y1="400" x2="430" y2="350"/><line x1="30" y1="430" x2="130" y2="370"/>
+        </g>
+        <circle cx="34" cy="34" r="16" fill="url(#s4-rock)"/><circle cx="526" cy="54" r="13" fill="url(#s4-rock)"/><circle cx="536" cy="406" r="14" fill="url(#s4-rock)"/><circle cx="24" cy="436" r="12" fill="url(#s4-rock)"/>
+        <text x="280" y="458" font-size="26" font-weight="900" fill="#c92a2a" text-anchor="middle">미행성이 쉴 새 없이 충돌</text>
+      </g>
+      <text x="556" y="20" font-size="18" fill="#7b8598" text-anchor="end" data-hide="2">⚠ 미행성 크기는 과장</text>
+    </svg>
+    <div>
+      <p data-step="1"><b class="c-orange">충돌 에너지</b>가 열로 바뀌고, <b class="c-orange">방사성 원소의 붕괴열</b>이 더해진다</p>
+      <p class="big" data-step="1">→ 지표 전체가 녹은 <b class="blank" data-n="1" data-step="1">마그마 바다</b></p>
+      <p class="small" data-step="1">수업 모형: 지표 1200 ℃ 이상이면 마그마 바다</p>
+      <p class="big mt" data-step="2">충돌이 잦아들면 식어서 <b class="blank" data-n="2" data-step="2">지각</b>이 생긴다</p>
+      <p class="small" data-step="2">수업 모형: 700 ℃ 이하로 식으면 지각이 굳기 시작</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>갓 태어난 원시 지구입니다. 주변에는 아직 미행성이 잔뜩 남아 있어서 쉴 새 없이 떨어졌어요.</p>
+    <p data-at="1">부딪힐 때의 충돌 에너지가 열로 바뀌고, 지구 속 방사성 원소가 붕괴하며 내는 열이 더해져 지표 전체가 녹았습니다. 빈칸 1번, 마그마 바다.</p>
+    <p data-at="2">미행성이 줄어 충돌이 잦아들자 지구가 식으며 겉이 굳습니다. 빈칸 2번, 지각. 온도 값은 단원 화면의 수업용 모형 값이라고 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 층상 분화 -->
+<section class="slide" id="s-diff" data-title="층상 분화: 핵·맨틀·지각" data-part="① 지구의 탄생">
+  <p class="kicker">① 지구의 탄생 · 녹아 있는 동안 일어난 일</p>
+  <h2>무거운 것은 가라앉고, 가벼운 것은 떠오르고</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="뒤섞인 원시 지구에서 철이 가라앉아 핵·맨틀·지각으로 나뉘는 단면">
+    <defs>
+      <radialGradient id="s5-mix" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8a76a"/><stop offset="1" stop-color="#b5652b"/></radialGradient>
+      <radialGradient id="s5-core" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#f1f3f5"/><stop offset=".5" stop-color="#adb5bd"/><stop offset="1" stop-color="#495057"/></radialGradient>
+      <radialGradient id="s5-man" cx="50%" cy="50%" r="50%"><stop offset=".45" stop-color="#9c5b3d"/><stop offset="1" stop-color="#6d3b26"/></radialGradient>
+      <marker id="s5-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#343a40"/></marker>
+      <marker id="s5-mu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+    </defs>
+    <!-- 분화 전 -->
+    <circle cx="260" cy="215" r="190" fill="url(#s5-mix)"/>
+    <g fill="#5c636a">
+      <circle cx="180" cy="120" r="11"/><circle cx="320" cy="100" r="9"/><circle cx="380" cy="200" r="12"/><circle cx="140" cy="250" r="10"/>
+      <circle cx="250" cy="320" r="11"/><circle cx="350" cy="310" r="9"/><circle cx="200" cy="190" r="9"/><circle cx="300" cy="230" r="10"/><circle cx="110" cy="170" r="8"/><circle cx="400" cy="270" r="8"/>
+    </g>
+    <g data-step="1" stroke="#343a40" stroke-width="4" marker-end="url(#s5-m)">
+      <line x1="180" y1="132" x2="222" y2="180"/><line x1="380" y1="212" x2="310" y2="215"/><line x1="250" y1="308" x2="257" y2="255"/><line x1="140" y1="250" x2="205" y2="232"/>
+    </g>
+    <g data-step="2" stroke="#e8590c" stroke-width="4" marker-end="url(#s5-mu)">
+      <line x1="230" y1="160" x2="205" y2="70"/><line x1="320" y1="270" x2="380" y2="345"/>
+    </g>
+    <text x="260" y="432" font-size="25" font-weight="900" fill="#5f6b80" text-anchor="middle">분화 전 · 뒤섞여 있다</text>
+    <!-- 화살표 -->
+    <path d="M500 215 H620" stroke="#adb5bd" stroke-width="10" data-step="3"/><path d="M620 195 L652 215 L620 235 Z" fill="#adb5bd" data-step="3"/>
+    <!-- 분화 후 -->
+    <g data-step="3">
+      <circle cx="900" cy="215" r="190" fill="#8d6e63"/>
+      <circle cx="900" cy="215" r="178" fill="url(#s5-man)"/>
+      <circle cx="900" cy="215" r="92" fill="url(#s5-core)"/>
+      <g font-size="25" font-weight="900">
+        <line x1="1060" y1="96" x2="1150" y2="70" stroke="#343a40" stroke-width="2"/><text x="1158" y="78" fill="#5d4037">지각 · 가장 가볍다</text>
+        <line x1="1040" y1="200" x2="1150" y2="200" stroke="#343a40" stroke-width="2"/><text x="1158" y="208" fill="#6d3b26">맨틀 · 규산염 암석</text>
+        <line x1="960" y1="250" x2="1150" y2="330" stroke="#343a40" stroke-width="2"/><text x="1158" y="338" fill="#343a40">핵 · 철과 니켈</text>
+      </g>
+      <text x="900" y="432" font-size="25" font-weight="900" fill="#5f6b80" text-anchor="middle">분화 후 · 층이 생겼다</text>
+    </g>
+    <text x="1396" y="430" font-size="17" fill="#7b8598" text-anchor="end">⚠ 층의 두께는 단순화</text>
+  </svg>
+  <div class="cols" style="gap:10px 40px">
+    <p data-step="1">밀도가 큰 <b class="blank" data-n="3" data-step="1">철과 니켈</b> → 가라앉아 핵</p>
+    <p data-step="2">밀도가 작은 <b class="blank" data-n="4" data-step="2">규산염</b> → 떠올라 맨틀·지각</p>
+  </div>
+  <p class="big center" data-step="3">밀도에 따라 층이 나뉨 → <b class="blank" data-n="5" data-step="3">층상 분화</b></p>
+  <aside class="script">
+    <p>지구 전체가 녹아 있으면 물질이 자유롭게 움직일 수 있습니다. 회색 점이 철 방울이에요.</p>
+    <p data-at="1">밀도가 큰 철과 니켈이 중심으로 가라앉습니다. 빈칸 3번. 가라앉으며 생긴 마찰열이 지구를 더 달궜다는 것도 덧붙입니다.</p>
+    <p data-at="2">밀도가 작은 규산염은 떠오릅니다. 빈칸 4번.</p>
+    <p data-at="3">이렇게 밀도에 따라 핵·맨틀·지각이 나뉜 것이 빈칸 5번, 층상 분화입니다. 맨틀은 녹은 용암이 아니라 고체 암석이라는 점을 짚어 줍니다. 액체인 외핵의 대류가 자기장을 만들어 대기를 지켜 준다는 것까지 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 확인 -->
+<section class="slide" id="s-check1" data-title="철과 니켈은 왜 중심으로?" data-part="① 지구의 탄생">
+  <p class="kicker">① 지구의 탄생 · 확인</p>
+  <h2>철과 니켈이 지구 중심으로 모인 까닭은?</h2>
+  <div class="opts" style="max-width:1250px">
+    <div class="opt wrong" data-step="1">① 지구가 빠르게 자전하며 무거운 물질을 가운데로 끌어당겼다</div>
+    <div class="opt right" data-step="1">② 지구 전체가 녹아 있어 밀도가 큰 철은 가라앉고, 규산염은 떠올랐다</div>
+    <div class="opt wrong" data-step="1">③ 철은 자석이라 지구 자기장에 끌려 들어갔다</div>
+    <div class="opt wrong" data-step="1">④ 미행성이 철 덩어리를 지구 중심에 직접 박아 넣었다</div>
+  </div>
+  <p class="why mt" data-step="2">자전은 오히려 물질을 바깥으로 밀어내고, 지구 자기장은 핵이 생긴 <b>뒤에</b> 만들어졌습니다. 물질이 자리를 바꿀 수 있었던 것은 마그마 바다 상태였기 때문입니다.</p>
+  <aside class="script">
+    <p>30초 동안 짝과 이야기하게 한 뒤 번호를 손가락으로 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ③을 고른 학생에게는 순서가 거꾸로라는 점을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 7 원시 대기와 원시 바다 -->
+<section class="slide" id="s-ocean" data-title="원시 대기와 원시 바다" data-part="② 대기와 바다">
+  <p class="kicker">② 원시 대기와 원시 바다</p>
+  <h2>화산 기체가 대기가 되고, 비가 바다가 된다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="화산에서 수증기와 이산화 탄소가 나오고, 비가 내려 바다가 생기며, 바다에 이산화 탄소가 녹는다">
+    <defs>
+      <linearGradient id="s7-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe8cc"/><stop offset="1" stop-color="#fff4e6"/></linearGradient>
+      <linearGradient id="s7-gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6d4c41"/><stop offset="1" stop-color="#3e2723"/></linearGradient>
+      <linearGradient id="s7-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+      <marker id="s7-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+    </defs>
+    <rect x="0" y="0" width="1400" height="400" rx="18" fill="url(#s7-sky)"/>
+    <path d="M0 330 L120 330 L260 150 L300 150 L440 330 L640 330 L640 400 L0 400 Z" fill="url(#s7-gr)"/>
+    <path d="M262 152 L298 152 L290 170 L270 170 Z" fill="#ff6b3d"/>
+    <path d="M640 330 L1400 330 L1400 400 L640 400 Z" fill="#5d4037"/>
+    <g data-step="1">
+      <g fill="#ced4da" opacity=".9"><circle cx="280" cy="120" r="28"/><circle cx="250" cy="90" r="24"/><circle cx="310" cy="80" r="26"/><circle cx="270" cy="50" r="22"/></g>
+      <text x="350" y="70" font-size="28" font-weight="900" fill="#1864ab">수증기 H₂O</text>
+      <text x="350" y="108" font-size="28" font-weight="900" fill="#495057">이산화 탄소 CO₂</text>
+      <text x="40" y="380" font-size="22" font-weight="800" fill="#fff">화산 활동 = 탈가스</text>
+    </g>
+    <g data-step="2">
+      <g fill="#868e96"><ellipse cx="900" cy="70" rx="160" ry="38"/><ellipse cx="1040" cy="60" rx="120" ry="34"/><ellipse cx="780" cy="80" rx="90" ry="28"/></g>
+      <g stroke="#1c7ed6" stroke-width="4" stroke-linecap="round">
+        <line x1="780" y1="120" x2="770" y2="160"/><line x1="840" y1="120" x2="830" y2="160"/><line x1="900" y1="120" x2="890" y2="160"/><line x1="960" y1="120" x2="950" y2="160"/>
+        <line x1="1020" y1="110" x2="1010" y2="150"/><line x1="1080" y1="110" x2="1070" y2="150"/><line x1="810" y1="180" x2="800" y2="220"/><line x1="930" y1="180" x2="920" y2="220"/><line x1="1050" y1="170" x2="1040" y2="210"/>
+      </g>
+      <path d="M640 260 L1400 260 L1400 330 L640 330 Z" fill="url(#s7-sea)"/>
+      <text x="1180" y="300" font-size="28" font-weight="900" fill="#fff">원시 바다</text>
+      <text x="1170" y="150" font-size="24" font-weight="800" fill="#495057">식으며 응결 → 비</text>
+    </g>
+    <g data-step="3">
+      <g fill="#e9ecef" stroke="#868e96" stroke-width="2"><circle cx="760" cy="290" r="9"/><circle cx="820" cy="305" r="7"/><circle cx="880" cy="285" r="8"/><circle cx="950" cy="300" r="7"/></g>
+      <path d="M680 330 L1100 330 L1100 345 L680 345 Z" fill="#e9e2d0"/>
+      <text x="700" y="372" font-size="22" font-weight="800" fill="#fff">CO₂가 바다에 녹아 석회암으로 → 대기 CO₂ 줄어듦</text>
+    </g>
+    <text x="1392" y="392" font-size="17" fill="#e9ecef" text-anchor="end">⚠ 단순화한 그림</text>
+  </svg>
+  <p class="big" data-step="1" style="margin-top:14px">화산 활동으로 <b class="blank" data-n="6" data-step="1">수증기</b>와 이산화 탄소가 빠져나와 원시 대기</p>
+  <p class="big" data-step="2">지구가 식자 수증기가 응결해 비 → <b class="blank" data-n="7" data-step="2">원시 바다</b></p>
+  <aside class="script">
+    <p>녹아 있던 지구에서 기체가 빠져나옵니다. 이것을 탈가스라고 해요.</p>
+    <p data-at="1">주로 수증기와 이산화 탄소입니다. 빈칸 6번, 수증기. 이것이 원시 대기가 됩니다.</p>
+    <p data-at="2">지구가 식으면 수증기가 응결해 엄청난 비가 내리고, 그 물이 낮은 곳에 모여 빈칸 7번, 원시 바다가 됩니다.</p>
+    <p data-at="3">바다가 생기면 대기의 이산화 탄소가 바닷물에 녹아 석회암으로 묻힙니다. 그래서 지구 대기에는 이산화 탄소가 적어요. 다음 장면에서 금성과 비교합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 금성과 지구 -->
+<section class="slide soft" id="s-venus" data-title="금성과 지구: 바다가 갈랐다" data-part="② 대기와 바다">
+  <p class="kicker">② 원시 대기와 원시 바다 · 금성과 비교</p>
+  <h2>수증기가 응결했느냐, 못 했느냐</h2>
+  <div class="vs">
+    <div class="card" style="background:#fff1dc">
+      <h3>🔥 금성 · 태양에 가깝다</h3>
+      <div class="step">너무 뜨거워 수증기가 응결하지 못함</div><div class="ar">↓</div>
+      <div class="step" data-step="1">바다가 없어 CO₂가 대기에 그대로 (96%, 92기압)</div><div class="ar" data-step="1">↓</div>
+      <div class="step" data-step="2"><b class="blank" data-n="8" data-step="2">온실 효과</b>가 폭주 → 약 462 ℃</div>
+    </div>
+    <div class="card" style="background:#e3f1ff">
+      <h3>🌊 지구 · 알맞은 거리</h3>
+      <div class="step">수증기가 응결해 비 → 바다</div><div class="ar">↓</div>
+      <div class="step" data-step="1">CO₂가 바다에 녹고 석회암으로 묻힘</div><div class="ar" data-step="1">↓</div>
+      <div class="step" data-step="2">대기 CO₂가 적음 → 평균 약 15 ℃</div>
+    </div>
+  </div>
+  <p class="note" data-step="2">금성이 처음부터 뜨거웠는지, 한때 바다가 있었는지는 아직 연구 중입니다.</p>
+  <aside class="script">
+    <p>같은 원시 대기에서 출발해도 그다음이 갈립니다. 금성은 태양에 가까워 수증기가 끝내 비가 되지 못했어요.</p>
+    <p data-at="1">바다가 없으니 이산화 탄소를 치워 줄 곳이 없습니다. 지금 금성 대기의 96%가 이산화 탄소, 92기압이에요.</p>
+    <p data-at="2">이산화 탄소와 수증기가 열을 붙잡아 더 뜨거워지고, 더 뜨거워지면 더 응결하지 못합니다. 빈칸 8번, 온실 효과의 폭주. 납이 녹을 만큼 뜨겁습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 갈림길 -->
+<section class="slide" id="s-fork" data-title="갈림길은 거리와 크기" data-part="② 대기와 바다">
+  <p class="kicker">② 원시 대기와 원시 바다 · 네 갈래의 길</p>
+  <h2>행성의 운명을 가른 두 가지</h2>
+  <div class="cols w64" style="align-items:center;gap:30px">
+    <svg id="forkSvg" viewBox="0 0 860 520" width="860" height="520" aria-label="태양으로부터의 거리와 행성의 질량에 따라 바다 행성, 폭주 온실, 얼어붙은 행성, 대기를 잃은 행성으로 나뉘는 지도"></svg>
+    <div>
+      <p data-step="1">갈림길 ① 태양으로부터의 <b class="blank" data-n="9" data-step="1">거리</b><br><span class="small">가까우면 폭주 온실, 멀면 얼어붙는다</span></p>
+      <p class="mt" data-step="2">갈림길 ② 행성의 <b class="blank" data-n="10" data-step="2">질량</b>(크기)<br><span class="small">작으면 중력이 약해 기체를 붙잡지 못하고, 내부도 빨리 식는다</span></p>
+      <p class="mt" data-step="3"><b class="c-blue">지구</b>는 물이 액체로 있을 수 있는 자리에, 대기를 붙잡을 만큼 큰 몸집으로 놓였다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 모형을 지도로 그려 봤어요. 가로는 태양으로부터의 거리, 세로는 행성의 질량입니다. 경계선은 단순화한 수업용 모형의 값입니다.</p>
+    <p data-at="1">왼쪽으로 가면 받는 햇빛이 많아져 폭주 온실, 오른쪽으로 가면 얼어붙습니다. 빈칸 9번, 거리.</p>
+    <p data-at="2">아래로 내려가면 질량이 작아 대기를 잃습니다. 빈칸 10번, 질량. 수성은 여기에, 화성은 얼어붙은 행성 쪽에 있어요. 화성은 내부가 빨리 식어 자기장도 사라지고 대기가 깎여 나갔습니다.</p>
+    <p data-at="3">처음 질문의 답은 ㉡이었습니다. 실제로는 자기장, 판 구조 운동, 큰 충돌 같은 요인도 함께 작용한다는 것을 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 단서 분류 -->
+<section class="slide soft" id="s-clue" data-title="탐사선의 단서 분류" data-part="② 대기와 바다">
+  <p class="kicker">② 원시 대기와 원시 바다 · 탐사선이 보내온 단서</p>
+  <h2>이 단서는 어느 행성의 것일까</h2>
+  <div class="buckets">
+    <div class="bucket ea"><h3>🌍 지구</h3>
+      <div data-step="1"><div class="it">표면의 71%가 액체 바다</div><div class="it">판 구조 운동이 활발하고 자기장이 강하다</div></div></div>
+    <div class="bucket ve"><h3>🔥 금성</h3>
+      <div data-step="2"><div class="it">대기압 92기압, 대기의 96%가 이산화 탄소</div><div class="it">표면 온도 약 462 ℃</div></div></div>
+    <div class="bucket ma"><h3>🧊 화성</h3>
+      <div data-step="3"><div class="it">물이 흐른 지형은 있지만 지금은 얼음뿐</div><div class="it">질량이 지구의 약 1/10, 내부가 빨리 식고 자기장도 사라짐</div></div></div>
+    <div class="bucket me"><h3>🪨 수성</h3>
+      <div data-step="4"><div class="it">태양에 가장 가깝고 작아 대기를 거의 붙잡지 못함</div><div class="it">초기 충돌 크레이터가 거의 그대로</div></div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 마지막 미션의 단서들입니다. 칸마다 먼저 학생에게 어떤 단서가 들어갈지 물어본 뒤 엽니다.</p>
+    <p data-at="1">지구는 내부가 아직 뜨거워 판 구조 운동과 자기장이 남아 있습니다.</p>
+    <p data-at="2">금성은 폭주 온실이 만든 결과입니다.</p>
+    <p data-at="3">화성은 작아서 열을 빨리 잃었고, 자기장이 사라지자 대기도 깎여 나갔습니다.</p>
+    <p data-at="4">수성은 대기도 물도 없어 크레이터를 깎을 것이 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 네 권역 -->
+<section class="slide" id="s-spheres" data-title="지구시스템 네 권역의 형성" data-part="③ 네 권역">
+  <p class="kicker">③ 지구시스템의 네 권역 · 차례로 얹혔다</p>
+  <h2>권역은 이 순서로 갖추어졌다</h2>
+  <div class="spheres">
+    <div class="sp geo" data-step="1"><div class="ic">🪨</div><h3><b class="blank" data-n="11" data-step="1">지권</b></h3><p>층상 분화로 핵·맨틀·지각이 생겼다</p></div>
+    <div class="sp atm" data-step="2"><div class="ic">☁️</div><h3><b class="blank" data-n="12" data-step="2">기권</b></h3><p>화산 기체(수증기·이산화 탄소)로 원시 대기가 생겼다</p></div>
+    <div class="sp hyd" data-step="3"><div class="ic">🌊</div><h3><b class="blank" data-n="13" data-step="3">수권</b></h3><p>수증기가 응결해 원시 바다가 생겼다</p></div>
+    <div class="sp bio" data-step="4"><div class="ic">🦠</div><h3><b class="blank" data-n="14" data-step="4">생물권</b></h3><p>바닷속에서 최초의 생명체가 나타났다</p></div>
+  </div>
+  <p class="big center mt" data-step="4">지권 → 기권 → 수권 → 생물권</p>
+  <aside class="script">
+    <p>오늘 본 사건들을 지구시스템의 권역으로 다시 묶어 봅니다.</p>
+    <p data-at="1">빈칸 11번, 지권. 층상 분화로 뼈대가 생겼습니다.</p>
+    <p data-at="2">빈칸 12번, 기권. 탈가스로 원시 대기가 생겼어요.</p>
+    <p data-at="3">빈칸 13번, 수권. 원시 바다입니다.</p>
+    <p data-at="4">빈칸 14번, 생물권. 그 바닷속에서 생명이 나타났습니다. 다음 시간에는 이 생물권이 다른 권역을 어떻게 바꾸는지 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>갈림길은 '거리'와 '크기'였다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">미행성 충돌열과 방사성 붕괴열로 <b>마그마 바다</b> → 식으며 지각</li>
+    <li data-k="2" data-step="2">녹아 있는 동안 밀도에 따라 핵·맨틀·지각으로 나뉨 (<b>층상 분화</b>)</li>
+    <li data-k="3" data-step="3">탈가스로 <b>원시 대기</b>, 수증기가 응결해 <b>원시 바다</b> → 지권·기권·수권·생물권</li>
+    <li data-k="4" data-step="4">가까우면 폭주 온실(금성), 작으면 대기를 잃음(화성·수성) → 지구는 거리와 질량이 알맞았다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p>
+    <p data-at="4">표지의 질문, 무엇이 길을 갈랐을까? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 금성이 지구보다 훨씬 뜨거운 까닭으로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 햇빛을 더 많이 받기 때문일 뿐이다</div>
+        <div class="opt right" data-step="1">㉡ 바다가 없어 CO₂가 대기에 남아 온실 효과가 폭주했다</div>
+        <div class="opt wrong" data-step="1">㉢ 금성의 핵이 지구보다 훨씬 뜨겁다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 일어난 순서대로 놓으면?</p>
+      <div class="seq"><span>ㄱ 원시 바다</span><span>ㄴ 층상 분화</span><span>ㄷ 마그마 바다</span><span>ㄹ 원시 대기</span></div>
+      <div class="opts mt">
+        <div class="opt wrong" data-step="2">ㄴ → ㄷ → ㄹ → ㄱ</div>
+        <div class="opt right" data-step="2">ㄷ → ㄴ → ㄹ → ㄱ</div>
+        <div class="opt wrong" data-step="2">ㄷ → ㄹ → ㄱ → ㄴ</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 가까운 것은 출발점일 뿐이고, 금성은 두꺼운 구름 때문에 햇빛을 오히려 많이 반사합니다.</p>
+    <p data-at="2">2번은 ㄷ → ㄴ → ㄹ → ㄱ. 녹아 있어야 분화가 일어나고, 대기가 먼저 생긴 뒤 수증기가 비가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「세 행성의 갈림길」</h2>
+  <div class="cols">
+    <div class="card"><h3>원시 지구를 직접 만들어 보세요</h3><p>충돌 빈도를 바꿔 마그마 바다 만들기, 층상 분화 관찰, 거리와 질량으로 네 갈래 행성 만들기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 25억 년 된 줄무늬</h3><p>붉은 줄무늬 바위에서 출발해, 남세균의 산소가 바다와 하늘과 땅을 차례로 바꾼 과정을 추적합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* 거리·질량 갈림길 지도 — 단원 화면 episodes.js 의 world() 모형 경계를 그대로 씀 */
+  var svg = document.getElementById("forkSvg");
+  var X0 = 90, X1 = 840, Y0 = 440, Y1 = 30, D0 = 0.3, D1 = 1.8, LM0 = Math.log(0.03) / Math.LN10, LM1 = Math.log(2) / Math.LN10;
+  function X(d) { return X0 + (d - D0) / (D1 - D0) * (X1 - X0); }
+  function Y(m) { return Y0 - (Math.log(m) / Math.LN10 - LM0) / (LM1 - LM0) * (Y0 - Y1); }
+  var mBare = 0.03 + 0.1 * 0.37, dVap = Math.sqrt(238.2 / 300);
+  function dIce(m) { var keep = Math.min(1, Math.max(0, (m - 0.03) / 0.37)); return 0.8711 * Math.sqrt(1 + 0.6 * keep); }
+  var pts = [], m;
+  for (var i = 0; i <= 60; i++) { m = Math.exp(Math.log(mBare) + (Math.log(2) - Math.log(mBare)) * i / 60); pts.push([X(Math.max(dVap, dIce(m))), Y(m)]); }
+  var h = "";
+  /* 바탕 영역 */
+  h += "<rect x='" + X0 + "' y='" + Y1 + "' width='" + (X1 - X0) + "' height='" + (Y0 - Y1) + "' fill='#e5dbff'/>";               // 얼어붙음
+  h += "<rect x='" + X0 + "' y='" + Y1 + "' width='" + (X(dVap) - X0) + "' height='" + (Y(mBare) - Y1) + "' fill='#ffd8a8'/>";     // 폭주 온실
+  h += "<path d='M" + X(dVap) + " " + Y1 + " L" + pts.slice().reverse().map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + " L" + X(dVap) + " " + Y(mBare) + " Z' fill='#a5d8ff'/>";  // 바다
+  h += "<rect x='" + X0 + "' y='" + Y(mBare) + "' width='" + (X1 - X0) + "' height='" + (Y0 - Y(mBare)) + "' fill='#dee2e6'/>";   // 대기를 잃음
+  h += "<g font-size='25' font-weight='900'>";
+  h += "<text x='" + (X0 + 14) + "' y='" + (Y1 + 40) + "' fill='#d9480f' data-step='1'>🔥 폭주 온실</text>";
+  h += "<text x='" + (X1 - 14) + "' y='" + (Y1 + 40) + "' fill='#6741d9' text-anchor='end' data-step='1'>🧊 얼어붙음</text>";
+  h += "<text x='" + (X(1.0) + 6) + "' y='" + (Y1 + 40) + "' fill='#1864ab' text-anchor='middle' data-step='1'>🌊 바다</text>";
+  h += "<text x='" + ((X0 + X1) / 2) + "' y='" + (Y0 - 18) + "' fill='#495057' text-anchor='middle' data-step='2'>🪨 대기를 잃음 (중력이 약함)</text>";
+  h += "</g>";
+  /* 행성 점 */
+  [["수성", 0.39, 0.055, "#868e96"], ["금성", 0.72, 0.82, "#f08c00"], ["지구", 1.0, 1.0, "#1c7ed6"], ["화성", 1.52, 0.107, "#d9480f"]].forEach(function (p) {
+    var x = X(p[1]), y = Y(p[2]);
+    h += "<g><circle cx='" + x + "' cy='" + y + "' r='13' fill='" + p[3] + "' stroke='#fff' stroke-width='4'/>";
+    h += "<text x='" + (x + 20) + "' y='" + (y + 9) + "' font-size='25' font-weight='900' fill='#161b28' stroke='#fff' stroke-width='5' paint-order='stroke'>" + p[0] + "</text></g>";
+  });
+  /* 축 */
+  h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='4'/>";
+  [0.5, 1.0, 1.5].forEach(function (d) { h += "<line x1='" + X(d) + "' y1='" + Y0 + "' x2='" + X(d) + "' y2='" + (Y0 + 12) + "' stroke='#161b28' stroke-width='3'/><text x='" + X(d) + "' y='" + (Y0 + 38) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + d.toFixed(1) + "</text>"; });
+  [0.1, 1].forEach(function (mm) { h += "<text x='" + (X0 - 12) + "' y='" + (Y(mm) + 8) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='end'>" + mm + "</text>"; });
+  h += "<text x='" + X1 + "' y='" + (Y0 + 70) + "' font-size='21' font-weight='800' fill='#5f6b80' text-anchor='end'>태양으로부터의 거리 (AU, 지구 = 1)</text>";
+  h += "<text x='" + X0 + "' y='" + (Y0 + 70) + "' font-size='21' font-weight='800' fill='#5f6b80'>세로: 질량 (지구 = 1, 한 칸 10배)</text>";
+  h += "<text x='" + X1 + "' y='" + (Y1 - 8) + "' font-size='18' fill='#7b8598' text-anchor='end'>⚠ 경계는 단원 화면의 단순화한 수업용 모형</text>";
+  svg.innerHTML = h;
+})();
+</script>
+</body>
+</html>

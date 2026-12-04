@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 지구의 탄생 (지구시스템과학1 Ⅰ-1 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구시스템과학1 · Ⅰ-1 지구의 탄생과 진화 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 지구의 탄생</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+  <table><tr><th>금성</th><th>지구</th><th>화성</th></tr>
+  <tr><td>약 462 ℃ · 약 92기압 · 대기의 96%가 CO₂ · 물 거의 없음</td><td>약 15 ℃ · 1기압 · 표면의 71%가 바다</td><td>약 −63 ℃ · 약 0.006기압 · 지금은 얼음뿐</td></tr></table>
+
+  <h2>① 지구의 탄생</h2>
+  <ul>
+    <li>미행성의 충돌 에너지 + 방사성 원소의 붕괴열 → 지표 전체가 녹은 <b class="blank" data-n="1">마그마 바다</b></li>
+    <li>충돌이 잦아들면 식으면서 <b class="blank" data-n="2">지각</b>이 생긴다.</li>
+    <li>밀도가 큰 <b class="blank" data-n="3">철과 니켈</b>은 가라앉아 핵, 밀도가 작은 <b class="blank" data-n="4">규산염</b>은 떠올라 맨틀·지각</li>
+    <li>밀도에 따라 핵·맨틀·지각으로 나뉨 → <b class="blank" data-n="5">층상 분화</b> (마그마 바다 상태였기에 가능)</li>
+  </ul>
+
+  <h2>② 원시 대기와 원시 바다</h2>
+  <ul>
+    <li>화산 활동(탈가스)으로 <b class="blank" data-n="6">수증기</b>와 이산화 탄소가 빠져나와 원시 대기</li>
+    <li>지구가 식자 수증기가 응결해 비 → <b class="blank" data-n="7">원시 바다</b> → CO₂가 바다에 녹아 석회암으로</li>
+    <li>금성: 수증기가 응결하지 못함 → 바다가 없어 CO₂가 대기에 그대로 → <b class="blank" data-n="8">온실 효과</b> 폭주</li>
+    <li>행성의 운명을 가른 것: 태양으로부터의 <b class="blank" data-n="9">거리</b>와 행성의 <b class="blank" data-n="10">질량</b>(크기)</li>
+  </ul>
+  <table><tr><th>가까우면</th><th>멀면</th><th>작으면</th><th>알맞으면</th></tr>
+  <tr><td>폭주 온실 (금성)</td><td>얼어붙음 (화성)</td><td>대기를 잃음 (수성)</td><td>바다 행성 (지구)</td></tr></table>
+
+  <h2>③ 지구시스템 네 권역의 형성</h2>
+  <p><b class="blank" data-n="11">지권</b>(층상 분화) → <b class="blank" data-n="12">기권</b>(원시 대기) → <b class="blank" data-n="13">수권</b>(원시 바다) → <b class="blank" data-n="14">생물권</b>(최초의 생명체)</p>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 금성이 지구보다 훨씬 뜨거운 까닭으로 가장 알맞은 것은? <span class="ans">→ ㉡</span><br>
+      ㉠ 햇빛을 더 많이 받기 때문일 뿐이다 &nbsp; ㉡ 바다가 없어 CO₂가 대기에 남아 온실 효과가 폭주했다 &nbsp; ㉢ 금성의 핵이 지구보다 훨씬 뜨겁다</p>
+    <p>2. 일어난 순서대로 놓으면? ㄱ 원시 바다 ㄴ 층상 분화 ㄷ 마그마 바다 ㄹ 원시 대기 <span class="ans">→ ㄷ → ㄴ → ㄹ → ㄱ</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>같은 재료로 태어난 금성·지구·화성이 다른 길을 간 까닭을 '거리'와 '질량'을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「세 행성의 갈림길」</span><span>과학 수업 도구</span></div>
+</div><script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

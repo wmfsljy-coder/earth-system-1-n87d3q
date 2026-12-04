@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 화산 활동과 암석의 순환 (지구시스템과학1 Ⅰ-2 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .fac { display: grid; gap: 18px; }
+  .fac .r { display: grid; grid-template-columns: 300px 1fr 1fr; gap: 20px; align-items: center; background: var(--soft); border-radius: 20px; padding: 18px 26px; font-size: 30px; }
+  .fac .r b { font-size: 32px; }
+  .v3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .v3 .card { padding: 18px 22px; text-align: center; }
+  .v3 h3 { font-size: 30px; margin: 6px 0; }
+  .v3 p { font-size: 23px; color: var(--mute); margin: 0; line-height: 1.45; }
+  table.ledger td, table.ledger th { font-size: 26px; text-align: center; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="넓고 완만한 한라산과 꼭대기에 칼데라 호수가 담긴 백두산의 옆모습">
+      <defs>
+        <linearGradient id="cv-h" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b7a5a"/><stop offset="1" stop-color="#3a4532"/></linearGradient>
+        <linearGradient id="cv-b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a8f80"/><stop offset="1" stop-color="#5a5248"/></linearGradient>
+      </defs>
+      <path d="M120 440 C300 380 520 300 620 290 C720 300 940 380 1080 440 Z" fill="url(#cv-h)"/>
+      <path d="M900 440 L1150 170 L1210 190 L1270 190 L1330 170 L1520 440 Z" fill="url(#cv-b)"/>
+      <path d="M1170 182 Q1240 225 1310 182 Z" fill="#4dabf7"/>
+      <text x="600" y="400" fill="#fff" font-size="28" font-weight="900" text-anchor="middle">한라산</text>
+      <text x="1240" y="400" fill="#fff" font-size="28" font-weight="900" text-anchor="middle">백두산</text>
+      <text x="1240" y="160" fill="#a5d8ff" font-size="20" font-weight="800" text-anchor="middle">천지</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 크기와 높이는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학 · Ⅰ-2 판 구조 운동과 지구 내부 구조 · 03</p>
+    <h1>화산 활동과 암석의 순환</h1>
+    <p class="sub" data-step="1">같은 한반도인데 왜 한라산은 완만하고 백두산은 날아갔을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 무엇이 화산의 생김새와 암석을 정하는지, 그리고 화산 활동이 암석의 순환에서 어떤 자리인지 봅니다.</p>
+    <p data-at="1">부제의 물음은 수업 끝에 다시 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="한라산과 백두산" data-part="도입">
+  <p class="kicker">도입 · 한라산과 백두산</p>
+  <h2>둘 다 판 안쪽의 화산인데</h2>
+  <div class="cols w64">
+    <div class="cols" style="gap:20px">
+      <div class="card"><h3>🛡️ 한라산</h3><p style="font-size:26px">넓고 완만한 방패 모양 · 1,947 m · 검은 현무암(SiO₂ 약 48%) · 용암 동굴</p></div>
+      <div class="card"><h3>🌋 백두산</h3><p style="font-size:26px">946년 무렵 대분화 · 2,744 m · 꼭대기에 지름 약 5 km 칼데라(천지) · 조면암·유문암(SiO₂ 약 70%)</p></div>
+    </div>
+    <div class="card yel">
+      <h3>모양이 다른 가장 큰 까닭은?</h3>
+      <div class="opts">
+        <div class="opt" style="font-size:25px">㉠ 분화 시기가 달라서 (오래될수록 깎여 완만)</div>
+        <div class="opt" style="font-size:25px">㉡ 마그마의 성분(SiO₂)이 달라서</div>
+        <div class="opt" style="font-size:25px">㉢ 백두산이 더 높은 산이라서</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>둘 다 판 경계가 아니라 판 안쪽의 화산이에요. 그러니 '어디에서 터졌나'로는 설명이 안 됩니다.</p>
+    <p data-at="1">손을 들어 고르게 하고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>마그마의 점성</b><span>마그마가 끈적한 정도</span></div>
+    <div class="card"><b>화산체와 분출 양식</b><span>화산의 생김새와 터지는 방식</span></div>
+    <div class="card"><b>화산암과 심성암</b><span>어디에서 굳었는지에 따라 갈리는 암석</span></div>
+    <div class="card"><b>암석의 순환</b><span>화성암·퇴적암·변성암이 돌고 도는 길</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 점성 -->
+<section class="slide" id="s-visc" data-title="점성을 정하는 세 가지" data-part="① 마그마와 화산체">
+  <p class="kicker">① 마그마와 화산체</p>
+  <h2>마그마의 끈적임 = <b class="blank" data-n="1" data-step="1">점성</b></h2>
+  <div class="fac">
+    <div class="r" data-step="2"><b class="blank" data-n="2" data-step="2">SiO₂ 함량</b><span>많을수록</span><span class="c-red"><b>점성 ↑</b> 규산염 그물이 촘촘</span></div>
+    <div class="r" data-step="3"><b>온도</b><span>높을수록</span><span class="c-blue"><b>점성 ↓</b> 묽어진다</span></div>
+    <div class="r" data-step="4"><b>녹아 있는 물</b><span>많을수록</span><span class="c-blue"><b>점성 ↓</b> 그물이 끊긴다</span></div>
+  </div>
+  <aside class="script">
+    <p>답은 마그마 자체에 있습니다. 꿀과 물처럼 마그마도 끈적한 정도가 다릅니다.</p>
+    <p data-at="1">빈칸 1번, 점성.</p>
+    <p data-at="2">빈칸 2번, SiO₂ 함량. 규소와 산소가 그물처럼 이어지는데, 많을수록 그물이 촘촘해져 끈적해집니다.</p>
+    <p data-at="3">온도가 높으면 묽어지고,</p>
+    <p data-at="4">녹아 있는 물이 많으면 그물이 끊겨 묽어집니다. 그런데 이 물이 나중에 큰일을 냅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 세 화산체 -->
+<section class="slide" id="s-shape" data-title="세 가지 마그마, 세 가지 화산체" data-part="① 마그마와 화산체">
+  <p class="kicker">① 마그마와 화산체 · SiO₂ 함량으로 나눈다</p>
+  <h2>끈적할수록 가파르다</h2>
+  <div class="v3">
+    <div class="card" data-step="1">
+      <svg viewBox="0 0 400 170" width="400" height="170" aria-label="밑변이 넓고 완만한 화산"><defs><linearGradient id="sh-1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#495057"/><stop offset="1" stop-color="#212529"/></linearGradient></defs>
+        <path d="M10 160 C120 120 170 90 200 88 C230 90 280 120 390 160 Z" fill="url(#sh-1)"/></svg>
+      <p>현무암질 · SiO₂ 52% 이하</p><h3><b class="blank" data-n="3" data-step="1">순상 화산</b></h3><p>묽은 용암이 멀리 흘러 넓고 완만 · 한라산</p>
+    </div>
+    <div class="card" data-step="2">
+      <svg viewBox="0 0 400 170" width="400" height="170" aria-label="용암과 화산재가 번갈아 쌓인 원뿔 모양 화산"><defs><linearGradient id="sh-2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#868e96"/><stop offset="1" stop-color="#495057"/></linearGradient></defs>
+        <path d="M60 160 L190 30 L210 30 L340 160 Z" fill="url(#sh-2)"/>
+        <g stroke="#ced4da" stroke-width="3" fill="none"><path d="M110 110 L290 110"/><path d="M140 80 L260 80"/><path d="M165 55 L235 55"/></g></svg>
+      <p>안산암질 · SiO₂ 52~63%</p><h3><b class="blank" data-n="4" data-step="2">성층 화산</b></h3><p>용암과 화산재가 번갈아 쌓인 원뿔</p>
+    </div>
+    <div class="card" data-step="3">
+      <svg viewBox="0 0 400 170" width="400" height="170" aria-label="경사가 급한 종 모양 화산"><defs><linearGradient id="sh-3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ced4da"/><stop offset="1" stop-color="#868e96"/></linearGradient></defs>
+        <path d="M110 160 C120 60 150 40 200 38 C250 40 280 60 290 160 Z" fill="url(#sh-3)"/></svg>
+      <p>유문암질 · SiO₂ 63% 이상</p><h3><b class="blank" data-n="5" data-step="3">종상 화산</b></h3><p>끈적한 용암이 멀리 못 흘러 가파르다</p>
+    </div>
+  </div>
+  <p class="note" data-step="3">백두산·울릉도의 조면암처럼 알칼리 성분이 많은 암석은 SiO₂ 함량만으로 딱 잘라 나누기 어렵습니다.</p>
+  <aside class="script">
+    <p>SiO₂ 함량에 따라 마그마를 세 가지로 나눠 봅니다.</p>
+    <p data-at="1">현무암질은 묽어서 용암이 멀리 흘러가 넓고 완만한 방패 모양이 됩니다. 빈칸 3번, 순상 화산. 한라산이에요.</p>
+    <p data-at="2">안산암질은 용암과 화산재가 번갈아 쌓인 원뿔, 빈칸 4번, 성층 화산.</p>
+    <p data-at="3">유문암질은 끈적해서 멀리 못 가고 그 자리에 쌓여 가파른 종 모양, 빈칸 5번, 종상 화산.</p>
+  </aside>
+</section>
+
+<!-- 6 성질 비교 -->
+<section class="slide soft" id="s-comp" data-title="현무암질과 유문암질 비교" data-part="① 마그마와 화산체">
+  <p class="kicker">① 마그마와 화산체 · 한눈에</p>
+  <h2>두 끝을 비교하면</h2>
+  <table class="ledger" style="background:#fff;border-radius:18px;overflow:hidden">
+    <tr><th>성질</th><th>현무암질 마그마</th><th>유문암질 마그마</th></tr>
+    <tr><td>SiO₂ 함량</td><td>적다</td><td>많다</td></tr>
+    <tr><td>온도</td><td>높다 (약 1,200 ℃)</td><td>낮다 (약 800 ℃)</td></tr>
+    <tr><td>점성 · 유동성</td><td>작다 · 잘 흐른다</td><td>크다 · 잘 안 흐른다</td></tr>
+    <tr><td>기체</td><td>쉽게 빠져나간다</td><td>갇힌다</td></tr>
+    <tr><td>분출</td><td>조용히 흘러나온다</td><td data-step="1"><b class="blank" data-n="6" data-step="1">폭발적</b></td></tr>
+    <tr><td>화산체 · 예</td><td>순상 화산 · 한라산</td><td>종상 화산·칼데라 · 백두산</td></tr>
+  </table>
+  <aside class="script">
+    <p>두 끝을 나란히 놓으면 한 줄로 이어집니다. SiO₂가 많으면 점성이 크고, 기체가 갇히고…</p>
+    <p data-at="1">빈칸 6번, 폭발적. 왜 폭발하는지는 다음 장면에서 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 기체 -->
+<section class="slide" id="s-gas" data-title="터뜨리는 것은 기체" data-part="② 분출 양식">
+  <p class="kicker">② 분출 양식 · 끈적함만으로는 터지지 않는다</p>
+  <h2>터뜨리는 것은 마그마 속 <b class="blank" data-n="7" data-step="1">기체</b></h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 620 460" width="620" height="460" aria-label="묽은 마그마에서는 기포가 빠져나가고, 끈적한 마그마에서는 기포가 갇혀 커진다">
+      <defs>
+        <linearGradient id="gs-lo" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#e8590c"/><stop offset="1" stop-color="#ff922b"/></linearGradient>
+        <linearGradient id="gs-hi" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+      </defs>
+      <rect x="60" y="80" width="180" height="340" rx="20" fill="url(#gs-lo)"/>
+      <rect x="380" y="80" width="180" height="340" rx="20" fill="url(#gs-hi)"/>
+      <g fill="#fff" opacity=".85"><circle cx="110" cy="360" r="7"/><circle cx="170" cy="300" r="8"/><circle cx="130" cy="230" r="8"/><circle cx="190" cy="160" r="9"/><circle cx="120" cy="100" r="9"/></g>
+      <g stroke="#fff" stroke-width="4" fill="none"><path d="M120 70 q8 -18 0 -36"/><path d="M180 70 q-8 -18 0 -36"/></g>
+      <g fill="#fff" opacity=".9" data-step="2"><circle cx="420" cy="380" r="8"/><circle cx="500" cy="340" r="12"/><circle cx="440" cy="280" r="16"/><circle cx="520" cy="230" r="20"/><circle cx="430" cy="180" r="24"/><circle cx="510" cy="130" r="28"/></g>
+      <text x="150" y="455" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">묽은 마그마</text>
+      <text x="470" y="455" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">끈적한 마그마</text>
+      <text x="150" y="28" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">기포가 빠져나간다</text>
+      <text x="470" y="60" font-size="20" font-weight="800" fill="#c92a2a" text-anchor="middle" data-step="2">기포가 갇혀 커진다</text>
+    </svg>
+    <div>
+      <p>마그마가 올라와 압력이 낮아지면 녹아 있던 물이 기포가 된다</p>
+      <p data-step="2">끈적한 마그마에서는 기포가 갇혔다가 한꺼번에 터진다 → 마그마가 잘게 부서져 화산재·부석</p>
+      <p data-step="3" class="mt">946년 백두산: 분연주 25 km 이상 → 꼭대기가 내려앉아 <b class="blank" data-n="8" data-step="3">칼데라</b>(천지)</p>
+      <p data-step="3" class="small">기체가 거의 없으면 같은 마그마도 용암 돔으로 조용히 밀려 올라온다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>끈적한 마그마는 그 자체로는 조용해요. 터뜨리는 것은 따로 있습니다. 탄산음료 병을 흔들고 뚜껑을 여는 것과 같아요.</p>
+    <p data-at="1">빈칸 7번, 기체. 주로 녹아 있던 물입니다.</p>
+    <p data-at="2">묽은 마그마에서는 기포가 쉽게 빠져나가지만 끈적한 마그마에서는 갇혀 커지다가 한꺼번에 터집니다. 그래서 화산재와 부석이 생겨요.</p>
+    <p data-at="3">백두산 946년 분화 때 날아간 화산재는 일본에서도 발견됩니다. 많은 마그마가 빠져나가자 꼭대기가 내려앉아 빈칸 8번, 칼데라가 생겼고 거기에 물이 고인 것이 천지예요.</p>
+  </aside>
+</section>
+
+<!-- 8 화산암과 심성암 -->
+<section class="slide" id="s-rock" data-title="화산암과 심성암" data-part="③ 화성암">
+  <p class="kicker">③ 화성암 · 어디에서 굳었나</p>
+  <h2>천천히 식을수록 결정이 크다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 620 460" width="620" height="460" aria-label="지표에서 급히 식은 암석은 결정이 작고, 깊은 곳에서 천천히 식은 암석은 결정이 크다">
+      <defs>
+        <linearGradient id="rk-gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b08a55"/><stop offset="1" stop-color="#7a5a32"/></linearGradient>
+        <clipPath id="rk-c1"><circle cx="480" cy="110" r="80"/></clipPath>
+        <clipPath id="rk-c2"><circle cx="480" cy="340" r="80"/></clipPath>
+      </defs>
+      <rect x="0" y="60" width="320" height="400" fill="url(#rk-gr)" rx="12"/>
+      <path d="M100 60 L160 0 L220 60 Z" fill="#495057"/>
+      <ellipse cx="160" cy="370" rx="110" ry="60" fill="#d9480f" opacity=".85"/>
+      <path d="M150 310 L150 60 L170 60 L170 310 Z" fill="#e8590c" opacity=".7"/>
+      <text x="180" y="100" font-size="20" font-weight="900" fill="#fff">지표</text><text x="180" y="126" font-size="20" font-weight="900" fill="#fff">급히 식음</text>
+      <text x="20" y="440" font-size="20" font-weight="900" fill="#fff">깊은 곳 · 천천히 식음</text>
+      <line x1="230" y1="40" x2="400" y2="100" stroke="#5f6b80" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <line x1="270" y1="370" x2="400" y2="345" stroke="#5f6b80" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <circle cx="480" cy="110" r="80" fill="#495057"/>
+      <g clip-path="url(#rk-c1)" id="rk-fine"></g>
+      <circle cx="480" cy="110" r="80" fill="none" stroke="#161b28" stroke-width="4"/>
+      <circle cx="480" cy="340" r="80" fill="#e9ecef"/>
+      <g clip-path="url(#rk-c2)" id="rk-coarse"></g>
+      <circle cx="480" cy="340" r="80" fill="none" stroke="#161b28" stroke-width="4"/>
+      <text x="600" y="20" font-size="16" fill="#7b8598" text-anchor="end">⚠ 돋보기 속은 결정 크기 비교용 모식도</text>
+    </svg>
+    <div>
+      <p data-step="1">지표 가까이에서 급히 식음 → 결정이 작다 → <b class="blank" data-n="9" data-step="1">화산암</b></p>
+      <p data-step="2" class="mt">땅속 깊이에서 천천히 식음 → 결정이 굵다 → <b class="blank" data-n="10" data-step="2">심성암</b></p>
+      <p data-step="2" class="small">암석의 조직만 봐도 굳은 깊이를 짐작할 수 있다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>같은 마그마라도 어디에서 굳었는지에 따라 다른 암석이 됩니다. 결정은 천천히 식을수록 크게 자라요.</p>
+    <p data-at="1">지표로 나와 급히 식으면 결정이 자랄 틈이 없어 작습니다. 빈칸 9번, 화산암.</p>
+    <p data-at="2">깊은 곳에서 수만 년 넘게 천천히 식으면 결정이 굵어요. 빈칸 10번, 심성암.</p>
+  </aside>
+</section>
+
+<!-- 9 화성암 표 -->
+<section class="slide soft" id="s-table" data-title="화성암 분류표" data-part="③ 화성암">
+  <p class="kicker">③ 화성암 · 성분 × 굳은 깊이</p>
+  <h2>여섯 가지 화성암</h2>
+  <table class="ledger" style="background:#fff;border-radius:18px;overflow:hidden">
+    <tr><th></th><th>현무암질<br><span style="font-weight:700">SiO₂ 적음 · 어두운 색</span></th><th>안산암질</th><th>유문암질<br><span style="font-weight:700">SiO₂ 많음 · 밝은 색</span></th></tr>
+    <tr><td><b>화산암</b><br><span class="small">결정 작음</span></td><td>현무암</td><td>안산암</td><td>유문암</td></tr>
+    <tr><td><b>심성암</b><br><span class="small">결정 큼</span></td><td>반려암</td><td>섬록암</td><td data-step="1"><b class="blank" data-n="11" data-step="1">화강암</b></td></tr>
+  </table>
+  <p class="center mt" data-step="2">제주의 검은 돌은 현무암, 북한산·설악산의 밝은 바위는 화강암</p>
+  <aside class="script">
+    <p>성분과 굳은 깊이를 가로세로로 놓으면 여섯 칸이 됩니다. SiO₂가 많을수록 밝은 광물이 많아 색이 밝아요.</p>
+    <p data-at="1">유문암질 마그마가 깊은 곳에서 굳으면 빈칸 11번, 화강암.</p>
+    <p data-at="2">우리 주변에서 찾아보게 합니다. 화강암 바위산은 땅속에서 굳은 뒤 위가 깎여 드러난 것이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 암석의 순환 -->
+<section class="slide" id="s-cycle" data-title="암석의 순환" data-part="④ 암석의 순환">
+  <p class="kicker">④ 암석의 순환 · 화산 활동의 자리</p>
+  <h2>화산 활동은 순환의 출발점이자 돌아오는 자리</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="마그마가 굳어 화성암, 풍화·침식·퇴적으로 퇴적암, 열과 압력으로 변성암, 녹아서 다시 마그마가 되는 순환">
+    <defs>
+      <marker id="cy-ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker>
+    </defs>
+    <g font-weight="900" text-anchor="middle">
+      <rect x="560" y="10" width="280" height="90" rx="22" fill="#ffe3d3" stroke="#e8590c" stroke-width="4"/><text x="700" y="68" font-size="34" fill="#c2410c">마그마</text>
+      <rect x="1060" y="175" width="300" height="90" rx="22" fill="#e9ecef" stroke="#495057" stroke-width="4"/><text x="1210" y="233" font-size="34" fill="#212529">화성암</text>
+      <rect x="560" y="340" width="280" height="90" rx="22" fill="#fff3bf" stroke="#f08c00" stroke-width="4" data-step="2"/><text x="700" y="398" font-size="34" fill="#161b28" data-step="2"><tspan class="tb12">퇴적암</tspan></text>
+      <rect x="40" y="175" width="300" height="90" rx="22" fill="#e5dbff" stroke="#6741d9" stroke-width="4" data-step="3"/><text x="190" y="233" font-size="34" fill="#5f3dc4" data-step="3">변성암</text>
+    </g>
+    <g fill="none" stroke="#5f6b80" stroke-width="5" marker-end="url(#cy-ar)">
+      <path d="M850 60 C1000 70 1150 110 1190 165" data-step="1"/>
+      <path d="M1180 275 C1120 360 980 390 850 390" data-step="2"/>
+      <path d="M550 390 C400 390 260 350 210 275" data-step="3"/>
+      <path d="M200 165 C240 100 400 60 550 55" data-step="4"/>
+    </g>
+    <g font-size="23" font-weight="800" fill="#161b28">
+      <text x="1000" y="160" data-step="1">식어 굳는다</text>
+      <text x="1390" y="350" data-step="2" text-anchor="end">풍화·침식·퇴적·굳어짐</text>
+      <text x="40" y="320" data-step="3">열과 압력</text>
+      <text x="330" y="150" data-step="4">깊은 곳에서 녹는다</text>
+    </g>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="2">쌓인 퇴적물이 굳어 → <b class="blank" data-n="12" data-step="2">퇴적암</b></p>
+    <p data-step="3">높은 열과 압력을 받아 → <b class="blank" data-n="13" data-step="3">변성암</b></p>
+  </div>
+  <aside class="script">
+    <p>마지막으로 큰 그림입니다. 마그마에서 시작해 봅시다.</p>
+    <p data-at="1">마그마가 식어 굳으면 화성암, 방금 본 화산암과 심성암이에요.</p>
+    <p data-at="2">지표로 드러나면 풍화·침식되어 부서지고 쌓이고 굳어 빈칸 12번, 퇴적암.</p>
+    <p data-at="3">깊이 묻혀 높은 열과 압력을 받으면 녹지 않은 채 성질이 바뀌어 빈칸 13번, 변성암.</p>
+    <p data-at="4">더 깊이 가서 녹으면 다시 마그마. 판의 운동이 이 순환을 쉬지 않고 돌립니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="같은 마그마, 다른 분출" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>같은 유문암질 마그마인데 한쪽은 대폭발, 한쪽은 용암 돔. 까닭은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">① SiO₂ 함량이 달라서</div>
+    <div class="opt right" data-step="1">② 녹아 있던 기체(물)의 양이 달라서</div>
+    <div class="opt wrong" data-step="1">③ 화산의 나이가 달라서</div>
+    <div class="opt wrong" data-step="1">④ 판 경계에서의 거리가 달라서</div>
+  </div>
+  <p class="why mt" data-step="2">성분이 같으면 점성은 비슷합니다. 갇힌 기체가 많으면 한꺼번에 터지고, 거의 없으면 끈적한 용암이 조용히 밀려 올라옵니다.</p>
+  <aside class="script"><p>짝과 30초 이야기하게 한 뒤 번호를 들게 합니다.</p><p data-at="1">정답은 ②. 첫 추리 질문의 답, 모양을 정한 것은 SiO₂와 기체였다는 것까지 정리합니다.</p></aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>생김새를 정한 것은 높이도 나이도 아닌 'SiO₂와 기체'</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">SiO₂가 많을수록 <b>점성</b>이 크다 (온도·물이 많으면 작아진다)</li>
+    <li data-k="2" data-step="2">현무암질 → <b>순상 화산</b>(한라산) · 안산암질 → 성층 화산 · 유문암질 → <b>종상 화산</b>·칼데라(백두산)</li>
+    <li data-k="3" data-step="3">끈적한 마그마에 갇힌 <b>기체</b>가 폭발적 분출을 만든다</li>
+    <li data-k="4" data-step="4">급히 식으면 <b>화산암</b>, 천천히 식으면 <b>심성암</b> · 화산 활동은 <b>암석의 순환</b>의 출발점</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 현무암질 마그마의 특징으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ SiO₂ 함량이 많다</div>
+        <div class="opt right" data-step="1">㉡ 온도가 높고 점성이 작다</div>
+        <div class="opt wrong" data-step="1">㉢ 경사가 급한 종상 화산을 만든다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 결정이 굵고 밝은 색인 화성암은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 현무암</div>
+        <div class="opt wrong" data-step="2">㉡ 유문암</div>
+        <div class="opt right" data-step="2">㉢ 화강암</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 ㉡.</p>
+    <p data-at="2">2번은 ㉢. 결정이 굵으면 심성암, 밝으면 SiO₂가 많은 쪽입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「한라산과 백두산」</h2>
+  <div class="cols">
+    <div class="card"><h3>마그마를 직접 만들어 보세요</h3><p>SiO₂·온도·물을 바꿔 세 화산 만들기, 물의 양으로 정반대 분출 만들기, 굳은 깊이로 두 암석 만들기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 지구 속을 본 지진파</h3><p>사람은 12 km밖에 못 팠는데 어떻게 6,371 km 속까지 알까? 지진파를 읽어 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  /* 돋보기 속 결정: 화산암은 작은 결정, 심성암은 굵은 결정 (난수 고정) */
+  var seed = 7; function R() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function poly(cx, cy, r) { var n = 5 + Math.floor(R() * 3), a0 = R() * 6.28, s = ""; for (var i = 0; i < n; i++) { var a = a0 + i / n * 6.283, rr = r * (0.7 + R() * 0.5); s += (i ? "L" : "M") + (cx + Math.cos(a) * rr).toFixed(1) + " " + (cy + Math.sin(a) * rr).toFixed(1); } return s + "Z"; }
+  var f = "", c = "", i;
+  var fineCols = ["#212529", "#343a40", "#6c757d", "#adb5bd"];
+  for (i = 0; i < 180; i++) f += "<path d='" + poly(400 + R() * 160, 30 + R() * 160, 3 + R() * 3) + "' fill='" + fineCols[i % 4] + "'/>";
+  var coCols = ["#f8f9fa", "#ffd8a8", "#dee2e6", "#343a40", "#fff4e6"];
+  for (i = 0; i < 26; i++) c += "<path d='" + poly(400 + R() * 160, 260 + R() * 160, 16 + R() * 14) + "' fill='" + coCols[i % 5] + "' stroke='#868e96' stroke-width='1'/>";
+  document.getElementById("rk-fine").innerHTML = f;
+  document.getElementById("rk-coarse").innerHTML = c;
+})();
+</script>
+</body>
+</html>

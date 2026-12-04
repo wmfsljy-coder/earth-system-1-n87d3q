@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 판의 경계와 이동의 원동력 (지구시스템과학1 Ⅰ-2 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .b3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .b3 .card { padding: 20px 22px; }
+  .b3 h3 { font-size: 32px; margin: 4px 0 6px; }
+  .b3 p { font-size: 24px; line-height: 1.5; color: var(--mute); margin: 0; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  table.ledger td, table.ledger th { font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="태평양 한가운데 하와이에서 서북서로 이어지다 북쪽으로 꺾이는 화산섬과 해산의 줄">
+      <defs>
+        <radialGradient id="cv-sea" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1c4f86"/><stop offset="1" stop-color="#0b2443"/></radialGradient>
+      </defs>
+      <rect x="300" y="30" width="1000" height="460" rx="30" fill="url(#cv-sea)"/>
+      <g fill="#c9a26b">
+        <circle cx="1120" cy="400" r="20"/><circle cx="1060" cy="380" r="13"/><circle cx="1000" cy="362" r="11"/><circle cx="930" cy="342" r="10"/>
+        <circle cx="850" cy="320" r="9"/><circle cx="770" cy="298" r="9"/><circle cx="690" cy="278" r="8"/>
+      </g>
+      <g fill="#6c8ebf">
+        <circle cx="660" cy="220" r="8"/><circle cx="640" cy="170" r="8"/><circle cx="625" cy="120" r="8"/><circle cx="612" cy="72" r="8"/>
+      </g>
+      <path d="M1120 400 L690 278 L612 72" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="1150" y="440" fill="#fff" font-size="26" font-weight="900">하와이</text>
+      <text x="700" y="320" fill="#ffd43b" font-size="22" font-weight="800">꺾인 곳</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 섬 크기와 간격은 보기 쉽게 그렸습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학 · Ⅰ-2 판 구조 운동과 지구 내부 구조 · 02</p>
+    <h1>판의 경계와 이동의 원동력</h1>
+    <p class="sub" data-step="1">판 경계도 아닌 곳에 화산이 6,000 km나 줄을 선 까닭</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 판이 만나는 세 가지 경계, 판을 움직이는 힘, 그리고 판 한가운데 화산의 정체를 봅니다.</p>
+    <p data-at="1">부제의 물음은 마지막 파트에서 풉니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="굽은 화산 열" data-part="도입">
+  <p class="kicker">도입 · 굽은 화산 열</p>
+  <h2>판 한가운데에 줄지어 선 화산들</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger">
+        <tr><th>열점에서의 거리</th><th>화산체</th><th>나이</th></tr>
+        <tr><td>0 km</td><td>킬라우에아(하와이섬)</td><td class="v">지금도 분출</td></tr>
+        <tr><td>약 2,400 km</td><td>미드웨이섬</td><td class="v">약 2,800만 년</td></tr>
+        <tr><td>약 3,500 km</td><td>줄이 꺾인 지점</td><td class="v">약 4,700만 년</td></tr>
+        <tr><td>약 6,000 km</td><td>엠퍼러 해산열 북쪽 끝</td><td class="v">약 8,100만 년</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>왜 이렇게 줄지어 있을까?</h3>
+      <div class="opts">
+        <div class="opt" style="font-size:26px">㉠ 그 아래 아직 못 찾은 판 경계가 있다</div>
+        <div class="opt" style="font-size:26px">㉡ 깊은 곳의 고정된 열기둥 위를 판이 지나갔다</div>
+        <div class="opt" style="font-size:26px">㉢ 섬들이 한꺼번에 생긴 뒤 흩어졌다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로. 답은 마지막 파트에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>하와이는 태평양판 한가운데, 가장 가까운 판 경계에서도 수천 km 떨어져 있어요. 그런데 서북서로 갈수록 오래된 섬과 해산이 이어지고, 3,500 km쯤에서 북쪽으로 꺾입니다.</p>
+    <p data-at="1">손을 들어 고르게 하고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>판구조론</b><span>지구 겉의 여러 판이 움직여 지진·화산이 생긴다</span></div>
+    <div class="card"><b>세 가지 경계</b><span>발산형·수렴형·보존형</span></div>
+    <div class="card"><b>해령 밀기와 판 끌기</b><span>판을 움직이는 힘</span></div>
+    <div class="card"><b>플룸 구조론</b><span>맨틀 깊은 곳에서 솟고 가라앉는 기둥</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script"><p>키워드를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 판과 연약권 -->
+<section class="slide" id="s-plate" data-title="판과 연약권" data-part="① 판의 경계">
+  <p class="kicker">① 판의 경계 · 판이란?</p>
+  <h2>단단한 판이 무른 층 위를 움직인다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="지각과 상부 맨틀로 된 단단한 판 아래에 대부분 고체이지만 천천히 흐를 수 있는 연약권이 있다">
+    <defs>
+      <linearGradient id="pl-ast" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a0634a"/><stop offset="1" stop-color="#7a4330"/></linearGradient>
+      <linearGradient id="pl-lith" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8d8170"/><stop offset="1" stop-color="#6a5f52"/></linearGradient>
+      <linearGradient id="pl-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#4dabf7"/></linearGradient>
+    </defs>
+    <rect x="0" y="200" width="1400" height="180" rx="12" fill="url(#pl-ast)"/>
+    <rect x="0" y="60" width="1400" height="140" fill="url(#pl-lith)"/>
+    <rect x="0" y="60" width="1400" height="34" fill="#5c5348"/>
+    <rect x="0" y="30" width="760" height="30" fill="url(#pl-sea)"/>
+    <path d="M760 60 L760 30 L1400 20 L1400 60 Z" fill="#b08a55"/>
+    <path d="M760 60 L760 34 L1400 24 L1400 60" fill="none"/>
+    <text x="20" y="84" font-size="22" font-weight="900" fill="#fff">지각</text>
+    <text x="20" y="150" font-size="24" font-weight="900" fill="#fff">상부 맨틀의 위쪽</text>
+    <g data-step="1">
+      <path d="M1250 60 H1290 V200 H1250" fill="none" stroke="#ffd43b" stroke-width="5"/>
+      <text x="1300" y="125" font-size="26" font-weight="900" fill="#ffd43b">판</text>
+      <text x="1300" y="155" font-size="20" font-weight="800" fill="#fff">약 100 km</text>
+    </g>
+    <text x="700" y="300" font-size="26" font-weight="900" fill="#fff" text-anchor="middle" data-step="2">대부분 고체 · 아주 천천히 흐를 수 있다</text>
+    <text x="1395" y="374" font-size="17" fill="#ffe8d6" text-anchor="end">⚠ 두께는 과장 · 연약권은 녹은 용암이 아님</text>
+  </svg>
+  <div class="cols" style="margin-top:14px">
+    <p data-step="1">지각 + 상부 맨틀의 위쪽 = 단단한 <b class="blank" data-n="1" data-step="1">판</b>(암석권)</p>
+    <p data-step="2">판 아래 무른 층 → <b class="blank" data-n="2" data-step="2">연약권</b></p>
+  </div>
+  <aside class="script">
+    <p>판은 지각만이 아니에요. 지각과 그 아래 상부 맨틀의 위쪽까지 단단하게 붙은 층입니다.</p>
+    <p data-at="1">빈칸 1번, 판. 두께는 약 100 km, 암석권이라고도 해요.</p>
+    <p data-at="2">빈칸 2번, 연약권. 그림처럼 붉은 갈색 고체입니다. 녹은 용암 바다가 아니라 아주 오랜 시간에 걸쳐 천천히 흐를 수 있을 만큼 무른 고체라는 점을 강조합니다.</p>
+  </aside>
+</section>
+
+<!-- 5 세 가지 경계 -->
+<section class="slide" id="s-bound" data-title="세 가지 판 경계" data-part="① 판의 경계">
+  <p class="kicker">① 판의 경계 · 상대 운동의 방향 하나로 갈린다</p>
+  <h2>멀어지고, 다가서고, 스쳐 지나간다</h2>
+  <div class="b3">
+    <div class="card" data-step="1">
+      <svg viewBox="0 0 400 210" width="400" height="210" aria-label="두 판이 멀어지며 가운데에서 마그마가 올라온다">
+        <defs><marker id="bd-a1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+          <linearGradient id="bd-m1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a0634a"/><stop offset="1" stop-color="#7a4330"/></linearGradient></defs>
+        <rect x="0" y="120" width="400" height="90" fill="url(#bd-m1)" rx="8"/>
+        <path d="M0 70 H185 L195 100 V120 H0 Z" fill="#6a5f52"/><path d="M400 70 H215 L205 100 V120 H400 Z" fill="#6a5f52"/>
+        <path d="M185 70 L200 50 L215 70 L205 100 L195 100 Z" fill="#8d8170"/>
+        <path d="M200 205 L188 105 L212 105 Z" fill="#e8590c" opacity=".85"/>
+        <g stroke="#161b28" stroke-width="5" marker-end="url(#bd-a1)"><line x1="150" y1="40" x2="60" y2="40"/><line x1="250" y1="40" x2="340" y2="40"/></g>
+      </svg>
+      <h3><b class="blank" data-n="3" data-step="1">발산형</b></h3><p>해령·열곡대 · 새 지각이 만들어진다<br>예: 대서양 중앙 해령, 동아프리카 열곡대</p>
+    </div>
+    <div class="card" data-step="2">
+      <svg viewBox="0 0 400 210" width="400" height="210" aria-label="해양판이 다른 판 아래로 가라앉아 해구가 생긴다">
+        <defs><marker id="bd-a2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+          <linearGradient id="bd-m2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a0634a"/><stop offset="1" stop-color="#7a4330"/></linearGradient></defs>
+        <rect x="0" y="120" width="400" height="90" fill="url(#bd-m2)" rx="8"/>
+        <path d="M0 80 H200 L320 200 L290 205 L190 115 H0 Z" fill="#5c5348"/>
+        <path d="M210 70 L400 60 V130 H260 Z" fill="#b08a55"/>
+        <path d="M200 80 L210 70" stroke="#161b28" stroke-width="2"/>
+        <text x="200" y="68" font-size="18" font-weight="900" fill="#161b28" text-anchor="middle">해구</text>
+        <g stroke="#161b28" stroke-width="5" marker-end="url(#bd-a2)"><line x1="40" y1="40" x2="140" y2="40"/><line x1="360" y1="30" x2="280" y2="30"/></g>
+      </svg>
+      <h3><b class="blank" data-n="4" data-step="2">수렴형</b></h3><p>해구·습곡 산맥 · 지각이 사라진다<br>예: 일본 해구, 히말라야산맥</p>
+    </div>
+    <div class="card" data-step="3">
+      <svg viewBox="0 0 400 210" width="400" height="210" aria-label="두 판이 서로 반대 방향으로 스쳐 지나간다(위에서 본 모습)">
+        <defs><marker id="bd-a3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+        <rect x="40" y="20" width="155" height="180" fill="#8d8170" rx="8"/><rect x="205" y="20" width="155" height="180" fill="#a39684" rx="8"/>
+        <line x1="200" y1="10" x2="200" y2="205" stroke="#c92a2a" stroke-width="4" stroke-dasharray="10 6"/>
+        <g stroke="#161b28" stroke-width="6" marker-end="url(#bd-a3)"><line x1="118" y1="170" x2="118" y2="50"/><line x1="282" y1="50" x2="282" y2="170"/></g>
+        <text x="200" y="205" font-size="16" font-weight="800" fill="#5f6b80" text-anchor="middle">위에서 본 모습</text>
+      </svg>
+      <h3><b class="blank" data-n="5" data-step="3">보존형</b></h3><p>변환 단층 · 지각이 생기지도 사라지지도 않는다<br>예: 산안드레아스 단층</p>
+    </div>
+  </div>
+  <p class="note" data-step="3">하와이는 이 세 경계 어디에도 있지 않습니다.</p>
+  <aside class="script">
+    <p>두 판이 만나는 곳의 종류는 상대 운동의 방향 하나로 정해집니다.</p>
+    <p data-at="1">서로 멀어지면 빈칸 3번, 발산형. 해령이 생기고 새 지각이 만들어집니다.</p>
+    <p data-at="2">다가서면 빈칸 4번, 수렴형. 무거운 판이 가라앉아 해구가 생기거나, 대륙끼리 부딪쳐 산맥이 솟습니다.</p>
+    <p data-at="3">스쳐 지나가면 빈칸 5번, 보존형. 변환 단층이 생겨요. 그런데 하와이는 이 셋 어디에도 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 원동력 -->
+<section class="slide" id="s-drive" data-title="판을 움직이는 힘" data-part="② 원동력">
+  <p class="kicker">② 판을 움직이는 힘</p>
+  <h2>민다, 그리고 끌어당긴다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="해령에서 판을 밀어내는 힘과 해구에서 가라앉는 판이 뒤를 끌어당기는 힘, 그 아래 맨틀 대류">
+    <defs>
+      <linearGradient id="dr-m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a0634a"/><stop offset="1" stop-color="#6b3a2a"/></linearGradient>
+      <marker id="dr-y" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59f00"/></marker>
+      <marker id="dr-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <marker id="dr-w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe8d6"/></marker>
+    </defs>
+    <rect x="0" y="110" width="1400" height="270" rx="12" fill="url(#dr-m)"/>
+    <path d="M200 90 L230 70 L260 90 V120 H200 Z" fill="#8d8170"/>
+    <path d="M0 95 H200 V125 H0 Z" fill="#5c5348"/>
+    <path d="M260 90 H1000 L1180 330 L1140 340 L980 125 H260 Z" fill="#5c5348"/>
+    <path d="M1010 85 L1400 75 V140 H1060 Z" fill="#b08a55"/>
+    <text x="230" y="60" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">해령</text>
+    <text x="1000" y="70" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">해구</text>
+    <g fill="none" stroke="#ffe8d6" stroke-width="4" marker-end="url(#dr-w)" opacity=".75">
+      <path d="M600 330 C380 330 260 280 250 160"/><path d="M300 160 C420 200 700 200 900 230"/><path d="M1000 330 C900 340 800 340 700 335"/>
+    </g>
+    <text x="620" y="300" font-size="22" font-weight="900" fill="#fff" stroke="#6b3a2a" stroke-width="5" paint-order="stroke" text-anchor="middle" data-step="1">맨틀 대류 (홈스) · 고체 맨틀의 느린 흐름</text>
+    <g data-step="2"><line x1="290" y1="105" x2="460" y2="105" stroke="#f59f00" stroke-width="12" marker-end="url(#dr-y)"/>
+      <text x="300" y="168" font-size="25" font-weight="900" fill="#fff" stroke="#5c5348" stroke-width="5" paint-order="stroke">해령에서 밀어낸다</text></g>
+    <g data-step="3"><line x1="1060" y1="210" x2="1150" y2="320" stroke="#1462d8" stroke-width="12" marker-end="url(#dr-b)"/>
+      <text x="1390" y="185" font-size="25" font-weight="900" fill="#fff" stroke="#5c5348" stroke-width="5" paint-order="stroke" text-anchor="end">무거운 판이 가라앉으며</text>
+      <text x="1390" y="217" font-size="25" font-weight="900" fill="#fff" stroke="#5c5348" stroke-width="5" paint-order="stroke" text-anchor="end">뒤를 끌어당긴다</text></g>
+    <text x="1395" y="374" font-size="17" fill="#ffe8d6" text-anchor="end">⚠ 단면 모식도 · 두께 과장</text>
+  </svg>
+  <div class="cols" style="margin-top:14px">
+    <p data-step="2">해령에서 판을 밀어내는 힘 → <b class="blank" data-n="6" data-step="2">해령 밀기</b></p>
+    <p data-step="3">차갑고 무거운 판이 가라앉으며 끄는 힘 → <b class="blank" data-n="7" data-step="3">판 끌기</b></p>
+  </div>
+  <aside class="script">
+    <p>베게너가 대지 못한 힘, 오늘날에는 세 가지를 함께 봅니다.</p>
+    <p data-at="1">홈스가 말한 맨틀 대류. 고체 맨틀이 아주 천천히 흐르며 판을 끌어요.</p>
+    <p data-at="2">빈칸 6번, 해령 밀기. 해령은 높은 곳이라 새로 생긴 판이 양옆으로 미끄러지듯 밀려납니다.</p>
+    <p data-at="3">빈칸 7번, 판 끌기. 해구에서 차갑고 무거워진 판이 스스로 가라앉으며 뒤에 이어진 판을 끌어당깁니다.</p>
+  </aside>
+</section>
+
+<!-- 7 섭입대 비율 -->
+<section class="slide soft" id="s-slab" data-title="빠른 판과 느린 판" data-part="② 원동력">
+  <p class="kicker">② 판을 움직이는 힘 · 실제 판의 속도에서 찾은 단서</p>
+  <h2>어떤 판이 빠를까?</h2>
+  <div class="cols">
+    <div class="card"><p class="big" style="margin:0">🐢 유라시아판</p><p class="huge" style="margin:8px 0">2 cm/년 이하</p><p class="small" style="margin:0">가장자리에 섭입대가 적다</p></div>
+    <div class="card blue"><p class="big" style="margin:0">🐇 태평양판</p><p class="huge" style="margin:8px 0">9 cm/년 이상</p><p class="small" style="margin:0">가장자리 대부분이 해구(섭입대)</p></div>
+  </div>
+  <p class="big center mt2" data-step="1">가장자리에 <b class="blank" data-n="8" data-step="1">섭입대</b>가 많은 판일수록 빠르다</p>
+  <p class="center" data-step="2">→ 판을 움직이는 가장 큰 힘은 해령이 미는 힘보다 <b>가라앉는 판이 끄는 힘</b></p>
+  <p class="note">실제로는 여러 힘이 함께 작용합니다. 판 속도를 섭입대 비율 하나로 정한 단원 화면은 단순화한 모형입니다.</p>
+  <aside class="script">
+    <p>어느 힘이 가장 셀까요? 실제 판들의 속도가 힌트를 줍니다.</p>
+    <p data-at="1">빈칸 8번, 섭입대. 해령의 길이보다 섭입대의 길이가 판의 속도를 훨씬 잘 설명해요.</p>
+    <p data-at="2">그래서 판 끌기가 가장 큰 힘으로 여겨집니다.</p>
+  </aside>
+</section>
+
+<!-- 8 열점과 플룸 -->
+<section class="slide" id="s-plume" data-title="열점과 플룸" data-part="③ 플룸과 열점">
+  <p class="kicker">③ 플룸과 열점 · 판 아래에서 올라오는 것</p>
+  <h2>제자리의 열기둥 위를 판이 지나간다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="맨틀 깊은 곳에서 솟아오르는 열기둥 위를 판이 지나가며 화산이 차례로 생긴다">
+    <defs>
+      <linearGradient id="pm-m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a0634a"/><stop offset="1" stop-color="#6b3a2a"/></linearGradient>
+      <linearGradient id="pm-pl" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="rgba(255,146,43,.75)"/><stop offset="1" stop-color="rgba(255,146,43,.25)"/></linearGradient>
+      <linearGradient id="pm-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#4dabf7"/></linearGradient>
+      <marker id="pm-ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+    </defs>
+    <rect x="0" y="40" width="1400" height="60" fill="url(#pm-sea)"/>
+    <rect x="0" y="100" width="1400" height="60" fill="#5c5348"/>
+    <rect x="0" y="160" width="1400" height="240" fill="url(#pm-m)" rx="10"/>
+    <path d="M1060 400 C1040 300 1050 220 1080 160 L1140 160 C1170 220 1180 300 1160 400 Z" fill="url(#pm-pl)"/>
+    <path d="M1110 100 L1110 160" stroke="#e8590c" stroke-width="8"/>
+    <g data-step="1">
+      <path d="M1060 100 L1110 30 L1160 100 Z" fill="#7a6a58"/><circle cx="1110" cy="28" r="9" fill="#ff922b"/>
+      <path d="M760 100 L800 55 L840 100 Z" fill="#6f6355"/><path d="M480 100 L510 72 L540 100 Z" fill="#6a5f52"/><path d="M220 100 L240 88 L260 100 Z" fill="#665b4e"/>
+      <g font-size="22" font-weight="900" fill="#161b28" text-anchor="middle"><text x="1110" y="132" fill="#fff">0</text><text x="800" y="132" fill="#fff">오래됨</text><text x="510" y="132" fill="#fff">더 오래됨</text><text x="240" y="132" fill="#fff">가장 오래됨</text></g>
+    </g>
+    <line x1="700" y1="20" x2="420" y2="20" stroke="#161b28" stroke-width="6" marker-end="url(#pm-ar)"/>
+    <text x="720" y="28" font-size="24" font-weight="900" fill="#161b28">판의 이동</text>
+    <text x="1110" y="300" font-size="24" font-weight="900" fill="#fff" stroke="#6b3a2a" stroke-width="5" paint-order="stroke" text-anchor="middle" data-step="2">뜨거운 플룸</text>
+    <text x="1110" y="330" font-size="20" font-weight="800" fill="#ffe8d6" text-anchor="middle" data-step="2">(맨틀과 핵의 경계 부근에서)</text>
+    <text x="20" y="390" font-size="17" fill="#ffe8d6">⚠ 모식도 · 맨틀은 고체, 플룸도 고체 상태로 천천히 솟는다</text>
+  </svg>
+  <div class="cols" style="margin-top:12px">
+    <p data-step="1">거의 제자리에 있는 마그마 공급처 → <b class="blank" data-n="9" data-step="1">열점</b></p>
+    <p data-step="2">맨틀 깊은 곳에서 기둥처럼 솟는 흐름 → <b class="blank" data-n="10" data-step="2">플룸</b></p>
+  </div>
+  <aside class="script">
+    <p>맨틀 깊은 곳에 거의 움직이지 않는 열기둥이 있다고 해 봅시다. 그 위를 판이 지나가면 어떻게 될까요?</p>
+    <p data-at="1">빈칸 9번, 열점. 화산이 생기고, 다 만들어진 화산은 판을 타고 멀어지며 식어 가라앉습니다. 그래서 멀수록 나이가 많아요.</p>
+    <p data-at="2">빈칸 10번, 플룸. 맨틀과 핵의 경계 부근에서 솟아오르는 뜨거운 기둥이에요. 그림의 주황색도 녹은 마그마 기둥이 아니라 주변보다 뜨거운 고체 맨틀이고, 얕은 곳에 와서야 일부가 녹습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 굽은 줄 읽기 -->
+<section class="slide" id="s-bend" data-title="굽은 줄이 기록한 것" data-part="③ 플룸과 열점">
+  <p class="kicker">③ 플룸과 열점 · 하와이-엠퍼러 해산열 읽기</p>
+  <h2>속도는 그대로, 방향이 바뀌었다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 600 480" width="600" height="480" aria-label="하와이에서 서북서로 3,500 km 이어지다 북쪽으로 꺾여 6,000 km까지 이어지는 해산열과 나이">
+      <rect x="0" y="0" width="600" height="480" rx="18" fill="#e7f3ff"/>
+      <path d="M520 420 L170 300 L120 40" fill="none" stroke="#1462d8" stroke-width="5" stroke-dasharray="10 7"/>
+      <g fill="#8d6b3f"><circle cx="520" cy="420" r="16"/><circle cx="330" cy="355" r="10"/><circle cx="170" cy="300" r="10"/><circle cx="120" cy="40" r="10"/></g>
+      <g font-size="21" font-weight="900" fill="#161b28">
+        <text x="440" y="465">하와이 0</text><text x="300" y="395">미드웨이 2,800만 년</text><text x="190" y="290">꺾임 4,700만 년</text><text x="140" y="46">8,100만 년</text>
+      </g>
+      <text x="300" y="250" font-size="20" font-weight="800" fill="#1462d8" data-step="2">서북서 ←</text>
+      <text x="40" y="170" font-size="20" font-weight="800" fill="#1462d8" data-step="2">북북서 ↑</text>
+      <text x="590" y="24" font-size="16" fill="#7b8598" text-anchor="end">⚠ 위에서 본 모식도</text>
+    </svg>
+    <div>
+      <p class="formula" data-step="1" style="font-size:34px">3,500 km ÷ 4,700만 년 ≈ 7.5 cm/년</p>
+      <p class="small" data-step="1">꺾이기 전후 속도는 크게 다르지 않다 (하와이 구간만 보면 약 8~9 cm/년)</p>
+      <p data-step="2" class="mt">약 4,700만 년 전 태평양판의 이동 <b class="blank" data-n="11" data-step="2">방향</b>이 북북서 → 서북서로 바뀌었다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>해산열은 판이 열점 위를 지나간 발자국입니다. 거리와 나이로 속도를 구해 봅시다.</p>
+    <p data-at="1">3,500 km를 4,700만 년으로 나누면 약 7.5 cm/년. 엠퍼러 구간도 비슷해서 속도는 크게 변하지 않았어요.</p>
+    <p data-at="2">빈칸 11번, 방향. 줄이 꺾인 것은 약 4,700만 년 전 태평양판이 방향을 튼 기록입니다. 판은 열점에서 멀어지는 쪽, 곧 화산열이 뻗은 쪽으로 움직였어요.</p>
+  </aside>
+</section>
+
+<!-- 10 두 갈래 구조 운동 -->
+<section class="slide soft" id="s-two" data-title="두 갈래의 구조 운동" data-part="③ 플룸과 열점">
+  <p class="kicker">③ 플룸과 열점 · 정리</p>
+  <h2>지구의 구조 운동은 두 갈래</h2>
+  <div class="cols">
+    <div class="card"><h3>판 구조 운동</h3><p><b class="blank" data-n="12" data-step="1">맨틀 상부</b>의 운동으로 판이 만들어지고 사라진다</p><p class="small">해령·섭입대의 화산과 지진 → <b>판 경계</b></p></div>
+    <div class="card yel" data-step="2"><h3>플룸 구조 운동</h3><p>맨틀과 핵의 경계 부근에서 기둥처럼 솟거나(뜨거운 플룸) 가라앉는다(차가운 플룸)</p><p class="small">하와이·옐로스톤처럼 <b>판 한가운데</b>에서 나이 순서대로 줄지어 생기는 화산</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">하와이는 판이 아니라 <span class="c-orange">판 아래</span>가 만든 화산</p>
+  <aside class="script">
+    <p>화산은 어디에 있느냐로 갈립니다.</p>
+    <p data-at="1">빈칸 12번, 맨틀 상부. 판 경계의 화산과 지진은 맨틀 상부 운동, 곧 판 구조 운동이 만든 것입니다.</p>
+    <p data-at="2">맨틀 깊은 곳에서 솟거나 가라앉는 플룸 구조 운동도 있어요. 섭입한 판이 쌓였다 가라앉는 것이 차가운 플룸입니다.</p>
+    <p data-at="3">첫 추리로 돌아가요. ㉡, 깊은 곳의 열기둥 위를 판이 지나간 것이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="해산열이 알려 주는 것" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>열점 화산열에서 알 수 <u>없는</u> 것은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">① 판이 움직인 방향</div>
+    <div class="opt wrong" data-step="1">② 판이 움직인 속도</div>
+    <div class="opt right" data-step="1">③ 열점 아래 맨틀의 정확한 성분</div>
+    <div class="opt wrong" data-step="1">④ 판의 이동 방향이 바뀐 시기</div>
+  </div>
+  <p class="why mt" data-step="2">화산의 배열은 방향, 거리 ÷ 나이는 속도, 꺾인 곳의 나이는 방향이 바뀐 시기를 알려 줍니다. 맨틀의 성분은 화산열의 모양만으로 알 수 없습니다.</p>
+  <aside class="script"><p>짝과 30초 이야기하게 한 뒤 번호를 들게 합니다.</p><p data-at="1">정답은 ③.</p></aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>판 경계의 화산, 판 아래의 화산</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">단단한 <b>판</b>이 대부분 고체인 <b>연약권</b> 위를 움직인다</li>
+    <li data-k="2" data-step="2">경계는 상대 운동으로 갈린다: <b>발산형</b>(해령) · <b>수렴형</b>(해구·산맥) · <b>보존형</b>(변환 단층)</li>
+    <li data-k="3" data-step="3">원동력: 맨틀 대류 + <b>해령 밀기</b> + <b>판 끌기</b>(섭입대가 많은 판이 빠르다)</li>
+    <li data-k="4" data-step="4">하와이는 <b>열점</b>(플룸) 위를 판이 지나며 생긴 화산 → 해산열이 판의 속도와 방향을 기록</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 지각이 생기지도 사라지지도 않는 경계와 그곳의 지형은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 발산형 — 해령</div>
+        <div class="opt wrong" data-step="1">㉡ 수렴형 — 해구</div>
+        <div class="opt right" data-step="1">㉢ 보존형 — 변환 단층</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 열점에서 1,500 km 떨어진 화산섬의 나이가 2,000만 년이다. 판의 속도는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 0.75 cm/년</div>
+        <div class="opt right" data-step="2">㉡ 7.5 cm/년</div>
+        <div class="opt wrong" data-step="2">㉢ 75 cm/년</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 ㉢.</p>
+    <p data-at="2">1,500 km ÷ 20(100만 년) = 75 km/100만 년 = 7.5 cm/년. ㉡.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「굽은 화산 열」</h2>
+  <div class="cols">
+    <div class="card"><h3>모형을 관측에 맞춰 보세요</h3><p>각도를 돌려 세 경계 만들기, 섭입대 비율로 빠른 판·느린 판 만들기, 속도와 방향으로 해산열 맞추기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 한라산과 백두산</h3><p>같은 판 안쪽의 화산인데 왜 모양이 다를까? 마그마를 직접 만들어 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+</body>
+</html>
